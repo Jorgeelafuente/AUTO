@@ -12,453 +12,349 @@
 
 <style>
 :root {
-  --blue:#0078c8;
-  --dark:#005a9e;
-  --bg:#f2f5f8;
-  --border:#d9e1ea;
+  --azul:#0078c8;
+  --oscuro:#005a9e;
+  --fondo:#f2f5f8;
+  --borde:#d9e1ea;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
+  background:var(--fondo);
   font-family:"Segoe UI",Arial,sans-serif;
-  background:var(--bg);
-  color:#2b2b2b;
+  color:#253344;
 }
-.topbar {
-  background:var(--blue);
+header {
+  background:var(--azul);
+  padding:15px 25px;
   color:white;
-  padding:14px 30px;
-  font-size:18px;
-  font-weight:600;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
+  font-weight:600;
 }
-.backBtn {
-  background:white;
-  color:var(--blue);
+button {
+  background:var(--azul);
+  color:white;
   border:0;
-  padding:8px 14px;
   border-radius:5px;
+  padding:11px 16px;
   font-weight:600;
   cursor:pointer;
 }
-.container {
+button:hover {background:var(--oscuro)}
+button:disabled {opacity:.5;cursor:not-allowed}
+.volver {background:white;color:var(--azul)}
+.exportar {background:#16834a}
+.limpiar {background:#596979}
+main {
   max-width:1450px;
-  margin:30px auto;
+  margin:25px auto;
   padding:25px;
   background:white;
   border-radius:8px;
-  box-shadow:0 5px 20px #00000012;
+  box-shadow:0 4px 20px #0001;
 }
 h1 {
-  color:var(--dark);
-  border-bottom:2px solid var(--blue);
-  padding-bottom:10px;
+  margin-top:0;
+  color:var(--oscuro);
+  border-bottom:2px solid var(--azul);
+  padding-bottom:12px;
 }
-.description {
-  color:#555;
-  line-height:1.5;
-}
-.controls {
+.descripcion {color:#576574}
+.controles {
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   gap:12px;
   margin:22px 0;
 }
-.btn {
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:5px;
-  padding:11px 17px;
-  font-weight:600;
-  cursor:pointer;
-}
-.btn:hover {background:var(--dark)}
-.btn:disabled {opacity:.5;cursor:not-allowed}
-.btn.secondary {background:#596979}
-.btn.export {background:#16834a}
-input[type=file] {display:none}
-.file-name {
-  color:#555;
-  font-size:13px;
+.archivo {
+  font-size:12px;
+  color:#596979;
+  max-width:230px;
   overflow-wrap:anywhere;
 }
-.status-box {
+input[type=file] {display:none}
+.progreso {
   display:none;
-  background:#eef5fb;
+  margin:20px 0;
+  padding:15px;
+  background:#edf5fc;
   border:1px solid #c9dfef;
-  padding:14px;
   border-radius:6px;
-  margin:15px 0;
 }
-.progress-track {
+.barra-fondo {
   height:12px;
-  background:#dce5ed;
-  border-radius:10px;
+  background:#d8e6f0;
+  border-radius:20px;
   overflow:hidden;
-  margin-top:10px;
+  margin:10px 0;
 }
-.progress-bar {
+.barra {
   height:100%;
   width:0%;
-  background:var(--blue);
+  background:var(--azul);
   transition:width .2s;
 }
-#progressText {
-  font-size:13px;
-  color:#455;
-  margin-top:7px;
+#mensaje {
+  display:none;
+  margin:15px 0;
+  padding:12px;
+  border-radius:5px;
 }
-.summary {
-  display:flex;
-  gap:12px;
+#mensaje.info {display:block;background:#e8f2fb}
+#mensaje.error {
+  display:block;
+  background:#f8d7da;
+  color:#842029;
+}
+.resumen {
+  display:none;
   flex-wrap:wrap;
+  gap:12px;
   margin:20px 0;
 }
-.summary-card {
-  background:#f4f7fa;
-  border:1px solid var(--border);
+.indicador {
+  border:1px solid var(--borde);
+  background:#f5f7fa;
   border-radius:6px;
-  padding:12px 18px;
-  min-width:150px;
+  padding:13px;
+  min-width:140px;
 }
-.summary-card strong {
+.indicador strong {
   display:block;
-  font-size:22px;
-  color:var(--dark);
+  font-size:23px;
+  color:var(--oscuro);
 }
-.summary-card span {
-  color:#667;
+.indicador span {
   font-size:12px;
+  color:#657;
 }
-.table-wrap {
+.tabla-contenedor {
   overflow-x:auto;
   margin-top:20px;
 }
 table {
-  width:100%;
   border-collapse:collapse;
-  font-size:13px;
+  width:100%;
   min-width:2050px;
+  font-size:13px;
 }
 th {
-  background:var(--blue);
+  background:var(--azul);
   color:white;
-  padding:11px 8px;
+  padding:10px;
   text-align:left;
   white-space:nowrap;
 }
 td {
   padding:7px;
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid var(--borde);
 }
-tr.review {background:#fff3cd}
-tr.complete {background:#e6f4ea}
-td input {
+tr.completo {background:#e6f4ea}
+tr.revisar {background:#fff3cd}
+td input,td select {
   width:100%;
-  min-width:90px;
-  border:1px solid #ccd5de;
-  border-radius:4px;
+  min-width:85px;
   padding:7px;
-  font:inherit;
-  background:white;
-}
-td input:focus {
-  outline:2px solid #83bde5;
-}
-td input.wide {min-width:180px}
-td select {
-  width:100%;
-  min-width:220px;
-  border:1px solid #ccd5de;
+  border:1px solid #cbd5df;
   border-radius:4px;
-  padding:7px;
-  font:inherit;
   background:white;
+  font:inherit;
 }
-.page-cell {
-  white-space:nowrap;
-  color:#667;
-}
-.match-pill {
+td select {min-width:230px}
+td input.ancho {min-width:180px}
+.estado {
   display:inline-block;
   padding:5px 8px;
   border-radius:4px;
-  font-size:12px;
-  font-weight:600;
   white-space:nowrap;
+  font-weight:600;
+  font-size:12px;
 }
-.match-pill.exact {background:#d1e7dd;color:#0f5132}
-.match-pill.fuzzy {background:#ffe5c2;color:#854d0e}
-.match-pill.none {background:#f8d7da;color:#842029}
-.match-pill.manual {background:#dbeafe;color:#1e40af}
-.legend {
-  display:flex;
+.exacta {background:#d1e7dd;color:#0f5132}
+.aproximada {background:#ffe5c2;color:#854d0e}
+.manual {background:#dbeafe;color:#1e40af}
+.sin-coincidencia {background:#f8d7da;color:#842029}
+.leyenda {
+  display:none;
+  margin:15px 0;
   gap:15px;
   flex-wrap:wrap;
-  margin-top:15px;
   font-size:12px;
 }
-.legend span {
-  padding:6px 10px;
+.leyenda span {
+  border:1px solid var(--borde);
+  padding:7px;
   border-radius:4px;
 }
-.legend .green {background:#e6f4ea}
-.legend .yellow {background:#fff3cd}
-.legend .orange {background:#ffe8cc}
-.legend .red {background:#f8d7da}
-.message {
-  padding:12px;
-  border-radius:5px;
-  margin-top:15px;
-  display:none;
-}
-.message.error {
-  display:block;
-  background:#f8d7da;
-  color:#842029;
-}
-.message.info {
-  display:block;
-  background:#e8f2fb;
-  color:#17496f;
-}
 @media(max-width:700px) {
-  .container {margin:12px;padding:15px}
-  .topbar {padding:12px 15px}
+  main {margin:10px;padding:15px}
+  header {padding:12px}
 }
 </style>
 </head>
 
 <body>
-
-<div class="topbar">
+<header>
   <span>Sistema Operativo Interno</span>
-  <button class="backBtn" onclick="window.location.href='../menu.html'">
+  <button class="volver" onclick="location.href='../menu.html'">
     Volver
   </button>
-</div>
+</header>
 
-<div class="container">
-
+<main>
 <h1>INLET ALBARANES</h1>
-
-<p class="description">
-  Sube el PDF de albaranes y el maestro Excel de destinatarios.
-  El sistema extraerá los datos y los vinculará con el maestro
-  para recuperar el código TIERS antes de generar el Excel.
+<p class="descripcion">
+  Extrae los albaranes del PDF, identifica sus cajas, kilos brutos
+  y palets, y vincula los destinatarios con el maestro Excel
+  para recuperar sus códigos TIERS.
 </p>
 
-<div class="controls">
-  <button class="btn" id="selectPdfBtn">
-    1. Subir PDF de albaranes
-  </button>
-  <input type="file" id="pdfInput" accept=".pdf,application/pdf">
-  <span class="file-name" id="fileName">
-    Ningún PDF seleccionado
-  </span>
+<div class="controles">
+  <button id="btnPdf">1. Subir PDF</button>
+  <input id="archivoPdf" type="file" accept=".pdf">
+  <span id="nombrePdf" class="archivo">Ningún PDF seleccionado</span>
 
-  <button class="btn" id="selectMasterBtn">
-    2. Subir maestro destinatarios
-  </button>
-  <input type="file" id="masterInput" accept=".xlsx,.xls">
-  <span class="file-name" id="masterFileName">
-    Ningún maestro seleccionado
-  </span>
+  <button id="btnMaestro">2. Subir maestro</button>
+  <input id="archivoMaestro" type="file" accept=".xlsx,.xls">
+  <span id="nombreMaestro" class="archivo">Ningún maestro seleccionado</span>
 
-  <button class="btn" id="processBtn" disabled>
-    3. Procesar y vincular
-  </button>
-  <button class="btn export" id="exportBtn" disabled>
-    Exportar Excel
-  </button>
-  <button class="btn secondary" id="resetBtn">
-    Limpiar
-  </button>
+  <button id="btnProcesar" disabled>3. Procesar y vincular</button>
+  <button id="btnExportar" class="exportar" disabled>Exportar Excel</button>
+  <button id="btnLimpiar" class="limpiar">Limpiar</button>
 </div>
 
-<div class="status-box" id="statusBox">
-  <strong id="statusTitle">Preparando OCR...</strong>
-  <div class="progress-track">
-    <div class="progress-bar" id="progressBar"></div>
+<div id="progreso" class="progreso">
+  <strong id="tituloProgreso">Preparando...</strong>
+  <div class="barra-fondo">
+    <div id="barraProgreso" class="barra"></div>
   </div>
-  <div id="progressText">Esperando...</div>
+  <small id="textoProgreso"></small>
 </div>
 
-<div id="message" class="message"></div>
+<div id="mensaje"></div>
 
-<div class="summary" id="summary" style="display:none">
-  <div class="summary-card">
-    <strong id="totalAlbaranes">0</strong>
-    <span>Albaranes detectados</span>
+<div id="resumen" class="resumen">
+  <div class="indicador">
+    <strong id="nAlbaranes">0</strong>
+    <span>Albaranes</span>
   </div>
-  <div class="summary-card">
-    <strong id="completeCount">0</strong>
-    <span>Completos</span>
+  <div class="indicador">
+    <strong id="nCompletos">0</strong>
+    <span>Datos completos</span>
   </div>
-  <div class="summary-card">
-    <strong id="reviewCount">0</strong>
+  <div class="indicador">
+    <strong id="nRevisar">0</strong>
     <span>Para revisar</span>
   </div>
-  <div class="summary-card">
-    <strong id="exactCount">0</strong>
-    <span>Vinculaciones exactas</span>
+  <div class="indicador">
+    <strong id="nExactas">0</strong>
+    <span>Coincidencias exactas</span>
   </div>
-  <div class="summary-card">
-    <strong id="fuzzyCount">0</strong>
-    <span>Vinculaciones aproximadas</span>
+  <div class="indicador">
+    <strong id="nAproximadas">0</strong>
+    <span>Aproximadas</span>
   </div>
-  <div class="summary-card">
-    <strong id="noMatchCount">0</strong>
-    <span>Sin vinculación</span>
-  </div>
-  <div class="summary-card">
-    <strong id="manualCount">0</strong>
-    <span>Correcciones manuales</span>
+  <div class="indicador">
+    <strong id="nSinCoincidencia">0</strong>
+    <span>Sin vincular</span>
   </div>
 </div>
 
-<div id="resultsContainer"></div>
+<div id="resultados"></div>
 
-<div class="legend" id="legend" style="display:none">
-  <span class="green">Datos completos</span>
-  <span class="yellow">Revisar extracción</span>
-  <span class="green">Coincidencia exacta</span>
-  <span class="orange">Coincidencia aproximada</span>
-  <span class="red">Sin coincidencia</span>
+<div id="leyenda" class="leyenda">
+  <span>Verde: datos completos</span>
+  <span>Amarillo: revisar datos</span>
+  <span>Coincidencias aproximadas: revisar TIERS</span>
 </div>
-
-</div>
+</main>
 
 <script>
+"use strict";
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
 
-const pdfInput = document.getElementById("pdfInput");
-const masterInput = document.getElementById("masterInput");
-const processBtn = document.getElementById("processBtn");
-const exportBtn = document.getElementById("exportBtn");
-const statusBox = document.getElementById("statusBox");
-const statusTitle = document.getElementById("statusTitle");
-const progressText = document.getElementById("progressText");
-const progressBar = document.getElementById("progressBar");
-const message = document.getElementById("message");
-const resultsContainer = document.getElementById("resultsContainer");
+const $ = id => document.getElementById(id);
 
-let selectedFile = null;
-let selectedMasterFile = null;
-let maestroDestinatarios = [];
-let resultados = [];
-let ocrWorker = null;
+let pdfSeleccionado = null;
+let maestroSeleccionado = null;
+let maestro = [];
+let registros = [];
+let workerOCR = null;
 let procesando = false;
 
-/* ============================
-   BOTONES Y ARCHIVOS
-============================ */
+$("btnPdf").onclick = () => $("archivoPdf").click();
+$("btnMaestro").onclick = () => $("archivoMaestro").click();
+$("btnProcesar").onclick = procesar;
+$("btnExportar").onclick = exportarExcel;
+$("btnLimpiar").onclick = limpiar;
 
-document.getElementById("selectPdfBtn").onclick =
-  () => pdfInput.click();
-
-document.getElementById("selectMasterBtn").onclick =
-  () => masterInput.click();
-
-document.getElementById("resetBtn").onclick = limpiar;
-processBtn.onclick = procesarPDF;
-exportBtn.onclick = exportarExcel;
-
-pdfInput.onchange = () => {
-  selectedFile = pdfInput.files[0] || null;
-  reiniciarResultados();
-
-  document.getElementById("fileName").textContent =
-    selectedFile ? selectedFile.name : "Ningún PDF seleccionado";
-
-  actualizarBotonProcesar();
-  ocultarMensaje();
+$("archivoPdf").onchange = () => {
+  pdfSeleccionado = $("archivoPdf").files[0] || null;
+  $("nombrePdf").textContent =
+    pdfSeleccionado?.name || "Ningún PDF seleccionado";
+  limpiarResultados();
+  actualizarBotones();
 };
 
-masterInput.onchange = async () => {
-  selectedMasterFile = masterInput.files[0] || null;
-  maestroDestinatarios = [];
-  reiniciarResultados();
-  actualizarBotonProcesar();
+$("archivoMaestro").onchange = async () => {
+  maestroSeleccionado = $("archivoMaestro").files[0] || null;
+  maestro = [];
+  limpiarResultados();
+  actualizarBotones();
 
-  const boton = document.getElementById("selectMasterBtn");
+  if (!maestroSeleccionado) return;
 
-  if (!selectedMasterFile) {
-    document.getElementById("masterFileName").textContent =
-      "Ningún maestro seleccionado";
-    return;
-  }
-
-  document.getElementById("masterFileName").textContent =
-    selectedMasterFile.name;
-
-  boton.disabled = true;
+  $("nombreMaestro").textContent = maestroSeleccionado.name;
+  $("btnMaestro").disabled = true;
 
   try {
-    mostrarMensaje("Leyendo maestro...", "info");
-    maestroDestinatarios =
-      await leerMaestroDestinatarios(selectedMasterFile);
-
-    mostrarMensaje(
-      `Maestro cargado: ${maestroDestinatarios.length} destinatarios.`,
-      "info"
-    );
-  } catch (error) {
-    selectedMasterFile = null;
-    masterInput.value = "";
-    maestroDestinatarios = [];
-    mostrarMensaje(error.message, "error");
+    maestro = await leerMaestro(maestroSeleccionado);
+    mensaje(`Maestro cargado: ${maestro.length} destinatarios.`, "info");
+  } catch (e) {
+    mensaje("Error al cargar maestro: " + e.message, "error");
+    maestroSeleccionado = null;
+    $("archivoMaestro").value = "";
+    $("nombreMaestro").textContent = "Ningún maestro seleccionado";
   } finally {
-    boton.disabled = false;
-    actualizarBotonProcesar();
+    $("btnMaestro").disabled = false;
+    actualizarBotones();
   }
 };
 
-function mostrarMensaje(texto, tipo="info") {
-  message.className = "message " + tipo;
-  message.textContent = texto;
+function actualizarBotones() {
+  $("btnProcesar").disabled =
+    !pdfSeleccionado || !maestro.length || procesando;
 }
 
-function ocultarMensaje() {
-  message.className = "message";
-  message.textContent = "";
+function mensaje(texto, tipo="info") {
+  $("mensaje").className = tipo;
+  $("mensaje").textContent = texto;
 }
 
-function reiniciarResultados() {
-  resultados = [];
-  resultsContainer.innerHTML = "";
-  exportBtn.disabled = true;
-  statusBox.style.display = "none";
-  document.getElementById("summary").style.display = "none";
-  document.getElementById("legend").style.display = "none";
+function progreso(valor, texto) {
+  $("progreso").style.display = "block";
+  $("barraProgreso").style.width = Math.min(100, valor) + "%";
+  $("textoProgreso").textContent = texto;
 }
 
-function actualizarBotonProcesar() {
-  processBtn.disabled = !(
-    selectedFile &&
-    maestroDestinatarios.length &&
-    !procesando
-  );
+function limpiarResultados() {
+  registros = [];
+  $("resultados").innerHTML = "";
+  $("btnExportar").disabled = true;
+  $("resumen").style.display = "none";
+  $("leyenda").style.display = "none";
+  $("progreso").style.display = "none";
+  $("mensaje").className = "";
+  $("mensaje").textContent = "";
 }
 
-function actualizarProgreso(porcentaje, texto) {
-  statusBox.style.display = "block";
-  progressBar.style.width =
-    Math.max(0, Math.min(100, porcentaje)) + "%";
-  progressText.textContent = texto;
-}
-
-/* ============================
-   NORMALIZACIÓN Y COINCIDENCIAS
-============================ */
-
-function normalizar(texto) {
-  return String(texto || "")
+function normalizar(s) {
+  return String(s ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -466,37 +362,94 @@ function normalizar(texto) {
     .trim();
 }
 
-function distanciaLevenshtein(a,b) {
-  const matriz = Array.from(
-    {length:b.length+1}, () => []
+function escapar(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+async function leerMaestro(archivo) {
+  const datos = new Uint8Array(await archivo.arrayBuffer());
+  const libro = XLSX.read(datos, {type:"array"});
+
+  const nombre = libro.SheetNames.find(
+    n => normalizar(n) === "tiers destino"
   );
 
-  for(let i=0;i<=b.length;i++) matriz[i][0]=i;
-  for(let j=0;j<=a.length;j++) matriz[0][j]=j;
+  if (!nombre) {
+    throw new Error('No existe la hoja "TIERS DESTINO".');
+  }
 
-  for(let i=1;i<=b.length;i++) {
-    for(let j=1;j<=a.length;j++) {
-      matriz[i][j] = a[j-1] === b[i-1]
-        ? matriz[i-1][j-1]
-        : Math.min(
-            matriz[i-1][j-1]+1,
-            matriz[i][j-1]+1,
-            matriz[i-1][j]+1
-          );
+  const filas = XLSX.utils.sheet_to_json(
+    libro.Sheets[nombre],
+    {header:1, defval:"", raw:false}
+  );
+
+  let cabecera = null;
+
+  for (let i=0; i<Math.min(10,filas.length); i++) {
+    const cols = filas[i].map(normalizar);
+    const d = cols.indexOf("destinatario");
+    const p = cols.indexOf("poblacion");
+    const t = cols.indexOf("tiers");
+
+    if (d>=0 && p>=0 && t>=0) {
+      cabecera = {fila:i, d, p, t};
+      break;
     }
   }
-  return matriz[b.length][a.length];
+
+  if (!cabecera) {
+    throw new Error(
+      "Faltan las columnas DESTINATARIO, POBLACIÓN o TIERS."
+    );
+  }
+
+  const lista = filas.slice(cabecera.fila+1).map(f => ({
+    destinatario:String(f[cabecera.d] ?? "").trim(),
+    poblacion:String(f[cabecera.p] ?? "").trim(),
+    tiers:String(f[cabecera.t] ?? "").trim()
+  })).filter(f => f.destinatario && f.poblacion);
+
+  if (!lista.length) throw new Error("Maestro vacío.");
+
+  return lista;
 }
 
-function calcularSimilitud(a,b) {
-  if(a===b) return 1;
-  if(!a || !b) return 0;
-  return 1 - distanciaLevenshtein(a,b) /
-    Math.max(a.length,b.length);
+/* =========================================
+   COINCIDENCIAS CON EL MAESTRO
+========================================= */
+
+function similitud(a,b) {
+  if (a===b) return 1;
+  if (!a || !b) return 0;
+
+  const anterior = Array.from(
+    {length:b.length+1}, (_,i)=>i
+  );
+
+  let fila = anterior;
+
+  for (let i=1; i<=a.length; i++) {
+    const nueva = [i];
+    for (let j=1; j<=b.length; j++) {
+      nueva[j] = Math.min(
+        nueva[j-1]+1,
+        fila[j]+1,
+        fila[j-1]+(a[i-1]===b[j-1]?0:1)
+      );
+    }
+    fila = nueva;
+  }
+
+  return 1-fila[b.length]/Math.max(a.length,b.length);
 }
 
-function normalizarSegmentoLocalidad(texto) {
-  return normalizar(texto)
+function normalizarLocalidad(s) {
+  return normalizar(s)
     .replace(/\b\d{5}\b/g," ")
     .replace(/\b(españa|espana)\b/g," ")
     .replace(/[(),.;]/g," ")
@@ -504,111 +457,45 @@ function normalizarSegmentoLocalidad(texto) {
     .trim();
 }
 
-function puntuarPoblacion(localidad,poblacionMaestro) {
-  const poblacion = normalizarSegmentoLocalidad(poblacionMaestro);
-  const completa = normalizarSegmentoLocalidad(localidad);
+function similitudPoblacion(localidad, poblacion) {
+  const a = normalizarLocalidad(localidad);
+  const b = normalizarLocalidad(poblacion);
 
-  if(!poblacion || !completa) return 0;
+  if (!a || !b) return 0;
 
-  const expresion = new RegExp(
-    "(^| )" +
-    poblacion.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") +
-    "( |$)"
-  );
+  if ((" "+a+" ").includes(" "+b+" ")) return 1;
 
-  if(expresion.test(completa)) return 1;
+  let mejor = similitud(a,b);
 
-  const segmentos = String(localidad)
-    .split(/[,;|]/)
-    .map(normalizarSegmentoLocalidad)
-    .filter(Boolean);
-
-  let mejor = calcularSimilitud(completa,poblacion);
-
-  for(const segmento of segmentos) {
+  for (const segmento of String(localidad).split(/[,;|]/)) {
     mejor = Math.max(
       mejor,
-      calcularSimilitud(segmento,poblacion)
+      similitud(normalizarLocalidad(segmento),b)
     );
   }
   return mejor;
 }
 
-async function leerMaestroDestinatarios(archivo) {
-  const datos = new Uint8Array(await archivo.arrayBuffer());
-  const libro = XLSX.read(datos,{type:"array"});
+function buscarCoincidencia(r) {
+  const a = normalizar(r.destinatario);
+  if (!a || !r.localidad) return null;
 
-  const nombreHoja = libro.SheetNames.find(
-    n => normalizar(n) === normalizar("TIERS DESTINO")
-  );
+  let mejor = null;
 
-  if(!nombreHoja) {
-    throw new Error('Falta la hoja "TIERS DESTINO".');
-  }
-
-  const filas = XLSX.utils.sheet_to_json(
-    libro.Sheets[nombreHoja],
-    {header:1,defval:"",raw:false}
-  );
-
-  let cabecera=-1,d=-1,p=-1,t=-1;
-
-  for(let i=0;i<Math.min(filas.length,10);i++) {
-    const c=filas[i].map(normalizar);
-    const di=c.indexOf("destinatario");
-    const po=c.indexOf("poblacion");
-    const ti=c.indexOf("tiers");
-
-    if(di>=0 && po>=0 && ti>=0) {
-      cabecera=i;d=di;p=po;t=ti;
-      break;
-    }
-  }
-
-  if(cabecera<0) {
-    throw new Error(
-      "El maestro necesita DESTINATARIO, POBLACIÓN y TIERS."
+  maestro.forEach((m, indice) => {
+    const nombre = similitud(a,normalizar(m.destinatario));
+    const poblacion = similitudPoblacion(
+      r.localidad,m.poblacion
     );
-  }
 
-  const maestro=filas.slice(cabecera+1).map(f=>({
-    destinatario:String(f[d]??"").trim(),
-    poblacion:String(f[p]??"").trim(),
-    tiers:String(f[t]??"").trim()
-  })).filter(r=>r.destinatario && r.poblacion);
+    if (nombre<.8 || poblacion<.8) return;
 
-  if(!maestro.length) {
-    throw new Error("El maestro no contiene destinatarios válidos.");
-  }
+    const puntos = nombre*.7+poblacion*.3;
 
-  return maestro;
-}
-
-function buscarCoincidenciaDestinatario(registro) {
-  const nombre=normalizar(registro.destinatario);
-  const localidad=registro.localidad;
-
-  if(!nombre || !localidad) return null;
-
-  let mejor=null;
-
-  maestroDestinatarios.forEach((m,indice)=>{
-    const sn=calcularSimilitud(
-      nombre,normalizar(m.destinatario)
-    );
-    const sp=puntuarPoblacion(localidad,m.poblacion);
-
-    if(sn<0.80 || sp<0.80) return;
-
-    const puntuacion=sn*.7+sp*.3;
-
-    if(!mejor || puntuacion>mejor.puntuacion) {
-      mejor={
-        indice,
-        candidato:m,
-        puntuacion,
-        similitudNombre:sn,
-        exacta:sn===1 && sp===1
+    if (!mejor || puntos>mejor.puntos) {
+      mejor = {
+        indice, puntos, nombre,
+        exacta:nombre===1 && poblacion===1
       };
     }
   });
@@ -616,55 +503,343 @@ function buscarCoincidenciaDestinatario(registro) {
   return mejor;
 }
 
-function aplicarCoincidencia(registro,c,manual=false) {
-  if(!c) {
-    registro.indiceMaestro="";
-    registro.destinatarioMaestro="";
-    registro.poblacionMaestro="";
-    registro.tiers="";
-    registro.similitud=0;
-    registro.estadoVinculacion="SIN COINCIDENCIA";
+function asignarMaestro(r,indice,manual=false) {
+  if (indice===null || indice===undefined || indice==="") {
+    r.indiceMaestro = "";
+    r.destinatarioMaestro = "";
+    r.poblacionMaestro = "";
+    r.tiers = "";
+    r.estadoVinculacion = "SIN COINCIDENCIA";
     return;
   }
 
-  const m=c.candidato ||
-    maestroDestinatarios[c.indice];
+  const m = maestro[Number(indice)];
+  if (!m) return;
 
-  registro.indiceMaestro=String(c.indice);
-  registro.destinatarioMaestro=m.destinatario;
-  registro.poblacionMaestro=m.poblacion;
-  registro.tiers=m.tiers;
-  registro.similitud=manual ? null : c.similitudNombre;
-  registro.estadoVinculacion=manual
+  r.indiceMaestro = String(indice);
+  r.destinatarioMaestro = m.destinatario;
+  r.poblacionMaestro = m.poblacion;
+  r.tiers = m.tiers;
+
+  r.estadoVinculacion = manual
     ? "MANUAL"
-    : c.exacta ? "EXACTA" : "APROXIMADA";
+    : r.coincidenciaExacta ? "EXACTA" : "APROXIMADA";
 }
 
-function vincularDestinatarios() {
-  resultados.forEach(r=>{
-    aplicarCoincidencia(
-      r,
-      buscarCoincidenciaDestinatario(r)
-    );
+function vincular() {
+  registros.forEach(r => {
+    const c = buscarCoincidencia(r);
+    r.coincidenciaExacta = Boolean(c?.exacta);
+    asignarMaestro(r,c?.indice ?? null);
   });
 }
 
-/* ============================
-   FUNCIONES OCR
-============================ */
+/* =========================================
+   NORMALIZACIÓN DE NÚMEROS
+========================================= */
 
-function limpiarTextoOCR(texto) {
-  return String(texto||"")
-    .replace(/\r/g,"\n")
-    .replace(/[ \t]+/g," ")
-    .replace(/\n{2,}/g,"\n")
-    .trim();
+function numeroEntero(s) {
+  s = String(s ?? "").replace(/\s/g,"");
+
+  if (!/^(?:\d{1,7}|\d{1,3}(?:\.\d{3})+)$/.test(s))
+    return "";
+
+  const n = Number(s.replace(/\./g,""));
+
+  return Number.isSafeInteger(n) && n>=0
+    ? String(n) : "";
 }
 
-function crearRecorte(canvas,x,y,w,h) {
-  const c=document.createElement("canvas");
-  c.width=Math.max(1,Math.floor(canvas.width*w));
-  c.height=Math.max(1,Math.floor(canvas.height*h));
+function numeroPeso(s) {
+  s = String(s ?? "").replace(/\s/g,"");
+
+  if (/^\d{1,3}(?:\.\d{3})+,\d{2}$/.test(s))
+    return s;
+
+  if (/^\d{1,7},\d{2}$/.test(s))
+    return s;
+
+  if (/^\d{1,7}\.\d{2}$/.test(s))
+    return s.replace(".",",");
+
+  if (/^\d{1,7}$/.test(s))
+    return s+",00";
+
+  return "";
+}
+
+function validarFila(numeros) {
+  if (numeros.length!==4) return null;
+
+  const cajas = numeroEntero(numeros[0]);
+  const unidades = numeroEntero(numeros[1]);
+  const netos = numeroPeso(numeros[2]);
+  const brutos = numeroPeso(numeros[3]);
+
+  if (!cajas || !unidades || !netos || !brutos)
+    return null;
+
+  const a = Number(cajas);
+  const b = Number(unidades);
+  const c = Number(netos.replace(/\./g,"").replace(",","."));
+  const d = Number(brutos.replace(/\./g,"").replace(",","."));
+
+  if (a>b || c>d) return null;
+
+  return {cajas,kilosBrutos:brutos};
+}
+
+/* =========================================
+   LECTURA DIRECTA DE PDF
+========================================= */
+
+async function obtenerPalabrasPDF(pagina) {
+  const contenido = await pagina.getTextContent();
+  const viewport = pagina.getViewport({scale:1});
+  const palabras = [];
+
+  for (const item of contenido.items) {
+    const cadena = String(item.str ?? "");
+    if (!cadena.trim()) continue;
+
+    const x = item.transform[4];
+    const alto = Math.max(3,Math.abs(
+      item.height || item.transform[3] || 8
+    ));
+    const y = viewport.height-item.transform[5]-alto;
+    const ancho = Number(item.width) ||
+      cadena.length*alto*.5;
+
+    for (const m of cadena.matchAll(/\S+/g)) {
+      palabras.push({
+        texto:m[0],
+        x:x+ancho*m.index/cadena.length,
+        y,
+        w:ancho*m[0].length/cadena.length,
+        h:alto
+      });
+    }
+  }
+
+  return palabras;
+}
+
+function esTotal(s) {
+  return /^t[o0]ta[l1i][:.,]?$/i.test(s);
+}
+
+function extraerFilaTotal(palabras) {
+  const etiquetas = palabras.filter(p=>esTotal(p.texto));
+
+  for (const total of etiquetas.reverse()) {
+    const centroY = total.y+total.h/2;
+
+    const cifras = palabras.filter(p =>
+      p.x>total.x+total.w+18 &&
+      Math.abs(p.y+p.h/2-centroY)<Math.max(7,total.h*.85) &&
+      /^\d[\d.,]*$/.test(p.texto)
+    ).sort((a,b)=>a.x-b.x);
+
+    if (cifras.length!==4) continue;
+
+    const valido = validarFila(cifras.map(x=>x.texto));
+
+    if (valido) return valido;
+  }
+
+  return {cajas:"",kilosBrutos:""};
+}
+
+function extraerPaletsColumna(palabras,altoPagina) {
+  const etiquetas = palabras.filter(p =>
+    /^palets?[:.]?$/i.test(p.texto) &&
+    p.y<altoPagina*.48
+  );
+
+  for (const etiqueta of etiquetas) {
+    const centro = etiqueta.x+etiqueta.w/2;
+
+    const cifras = palabras.filter(p =>
+      /^\d{1,3}$/.test(p.texto) &&
+      p.y>etiqueta.y+etiqueta.h*.5 &&
+      p.y<etiqueta.y+Math.max(45,etiqueta.h*5) &&
+      Math.abs(p.x+p.w/2-centro) <
+        Math.max(18,etiqueta.w*.9)
+    ).sort((a,b)=>a.y-b.y);
+
+    if (cifras.length)
+      return numeroEntero(cifras[0].texto);
+  }
+
+  return "";
+}
+
+function agruparLineas(palabras) {
+  const ordenadas = [...palabras].sort(
+    (a,b)=>a.y-b.y || a.x-b.x
+  );
+  const lineas = [];
+
+  for (const p of ordenadas) {
+    let linea = lineas.find(l =>
+      Math.abs(l.y-p.y)<Math.max(3,p.h*.45)
+    );
+
+    if (!linea) {
+      linea = {y:p.y,palabras:[]};
+      lineas.push(linea);
+    }
+
+    linea.palabras.push(p);
+  }
+
+  return lineas.sort((a,b)=>a.y-b.y)
+    .map(l=>l.palabras.sort((a,b)=>a.x-b.x)
+      .map(p=>p.texto).join(" "));
+}
+
+function extraerDestinatarioDigital(palabras,ancho,alto) {
+  const zona = palabras.filter(p =>
+    p.x>ancho*.47 &&
+    p.y>alto*.08 &&
+    p.y<alto*.34
+  );
+
+  return agruparLineas(zona).join("\n");
+}
+
+function extraerCabeceraDigital(palabras,alto) {
+  return agruparLineas(palabras.filter(p =>
+    p.y>alto*.15 && p.y<alto*.43
+  )).join("\n");
+}
+
+/* =========================================
+   DATOS DE DESTINATARIO
+========================================= */
+
+function extraerDestinatario(texto) {
+  const lineas = String(texto||"").split(/\r?\n/)
+    .map(s=>s.trim()).filter(Boolean);
+
+  const inicio = lineas.findIndex(s=>
+    /destinatario/i.test(s)
+  );
+
+  const vacio = {
+    destinatario:"",
+    direccion:"",
+    codigoPostal:"",
+    localidad:""
+  };
+
+  if (inicio<0) return vacio;
+
+  const datos = [];
+
+  for (let i=inicio+1;i<lineas.length;i++) {
+    const s = lineas[i];
+
+    if (/^(tel|telefono|telf|fax|cif|nif)\b/i.test(s))
+      break;
+
+    if (/propietario/i.test(s)) break;
+    datos.push(s);
+  }
+
+  if (!datos.length) return vacio;
+
+  const cpIndex = datos.findIndex(s =>
+    /\b(?:\d{5}|\d{4}(?:[- ]\d{3})?)\b/.test(s)
+  );
+
+  let nombre = datos[0];
+  let direccion = "";
+  let codigoPostal = "";
+  let localidad = "";
+
+  if (cpIndex>=0) {
+    const lineaCP = datos[cpIndex];
+    const m = lineaCP.match(
+      /\b(\d{5}|\d{4}(?:[- ]\d{3})?)\b/
+    );
+
+    codigoPostal = m[1];
+    localidad = lineaCP.replace(m[0],"").trim();
+
+    direccion = datos.slice(1,cpIndex).join(" ");
+
+    const siguiente = datos[cpIndex+1]||"";
+
+    if (
+      /\b(portugal|españa|espana|valencia|alicante|madrid|barcelona|navarra|gipuzkoa)\b/i.test(siguiente) &&
+      !/^(tel|fax|cif|nif)\b/i.test(siguiente)
+    ) {
+      localidad += " "+siguiente;
+    }
+  } else {
+    direccion = datos.slice(1).join(" ");
+  }
+
+  return {
+    destinatario:nombre.replace(/^[^A-Za-zÁÉÍÓÚÜÑ]+/i,""),
+    direccion:direccion.trim(),
+    codigoPostal,
+    localidad:localidad.trim()
+  };
+}
+
+function extraerSalida(texto) {
+  const plano = String(texto||"")
+    .toUpperCase().replace(/\s+/g," ");
+
+  const m = plano.match(/SAL\s*[-:]?\s*(\d{6,})/);
+
+  return m ? "SAL"+m[1] : "";
+}
+
+function extraerFecha(texto) {
+  const t = String(texto||"").replace(/\s+/g," ");
+
+  const m = t.match(
+    /FECHA\s*(?:DE\s*)?ENTREGA\s*[:\-]?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i
+  );
+
+  return m ? m[1].replace(/[.-]/g,"/") : "";
+}
+
+function paletsTexto(texto) {
+  const t = String(texto||"").replace(/\s+/g," ");
+
+  const m = t.match(/(\d{1,3})\s*PALETS?\b/i);
+
+  return m ? m[1] : "";
+}
+
+/* =========================================
+   OCR PARA DOCUMENTOS ESCANEADOS
+========================================= */
+
+async function crearOCR() {
+  if (!workerOCR)
+    workerOCR = await Tesseract.createWorker("spa");
+}
+
+async function reconocerOCR(canvas,modo="6") {
+  await workerOCR.setParameters({
+    tessedit_pageseg_mode:modo,
+    tessedit_char_whitelist:""
+  });
+
+  const r = await workerOCR.recognize(canvas);
+  return String(r.data.text||"").trim();
+}
+
+function recortar(canvas,x,y,w,h) {
+  const c = document.createElement("canvas");
+
+  c.width = Math.max(1,Math.floor(canvas.width*w));
+  c.height = Math.max(1,Math.floor(canvas.height*h));
 
   c.getContext("2d").drawImage(
     canvas,
@@ -673,673 +848,244 @@ function crearRecorte(canvas,x,y,w,h) {
     c.width,c.height,
     0,0,c.width,c.height
   );
+
   return c;
 }
 
-async function reconocer(canvas,modo="6") {
-  await ocrWorker.setParameters({
+async function palabrasOCR(canvas,modo="11") {
+  await workerOCR.setParameters({
     tessedit_pageseg_mode:modo,
     tessedit_char_whitelist:""
   });
-  const resultado=await ocrWorker.recognize(canvas);
-  return limpiarTextoOCR(resultado.data.text||"");
+
+  const r = await workerOCR.recognize(canvas);
+
+  return String(r.data.tsv||"")
+    .split(/\r?\n/)
+    .slice(1)
+    .map(l=>l.split("\t"))
+    .filter(c=>c.length>=12 && Number(c[9])>0)
+    .map(c=>({
+      texto:c.slice(11).join("\t").trim(),
+      x:Number(c[6]),
+      y:Number(c[7]),
+      w:Number(c[8]),
+      h:Number(c[9])
+    }))
+    .filter(p=>p.texto);
 }
 
-function extraerNumeroSalida(texto) {
-  const limpio=String(texto||"")
-    .toUpperCase()
-    .replace(/\s+/g," ")
-    .replace(/S A L/g,"SAL");
+async function renderizarPagina(pagina) {
+  const viewport = pagina.getViewport({scale:2.5});
+  const c = document.createElement("canvas");
 
-  const m=limpio.match(/SAL\s*[-:]?\s*(\d{6,})/);
-  return m ? "SAL"+m[1] : "";
+  c.width = Math.floor(viewport.width);
+  c.height = Math.floor(viewport.height);
+
+  await pagina.render({
+    viewport,
+    canvasContext:c.getContext("2d",{
+      willReadFrequently:true
+    })
+  }).promise;
+
+  return c;
 }
 
-function limpiarNombre(texto) {
-  return String(texto||"")
-    .replace(/^[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/,"")
-    .replace(/\s+/g," ")
-    .trim();
+async function leerTotalOCR(canvas) {
+  const palabras = await palabrasOCR(canvas,"11");
+  const primera = extraerFilaTotal(palabras);
+
+  if (primera.cajas && primera.kilosBrutos)
+    return primera;
+
+  const segunda = await palabrasOCR(canvas,"6");
+  return extraerFilaTotal(segunda);
 }
 
-function extraerDatosDestinatario(texto) {
-  const lineas=limpiarTextoOCR(texto)
-    .split("\n").map(x=>x.trim()).filter(Boolean);
+async function procesarEscaneado(pagina) {
+  await crearOCR();
+  const canvas = await renderizarPagina(pagina);
 
-  const indice=lineas.findIndex(x=>/destinatario/i.test(x));
+  const cabecera = recortar(canvas,.035,.235,.94,.17);
+  const destino = recortar(canvas,.54,.135,.445,.17);
+  const tabla = recortar(canvas,.035,.35,.93,.57);
 
-  const vacio={
-    destinatario:"",
-    direccion:"",
-    codigoPostal:"",
-    localidad:""
-  };
+  const textoCabecera = await reconocerOCR(cabecera,"6");
+  const textoDestino = await reconocerOCR(destino,"6");
+  const textoTabla = await reconocerOCR(tabla,"6");
 
-  if(indice<0) return vacio;
+  const totales = await leerTotalOCR(canvas);
 
-  const contenido=[];
-
-  for(let i=indice+1;i<lineas.length;i++) {
-    const l=lineas[i];
-
-    if(/^(tel|telf|telefono|nif|cif|fax)\b/i.test(l))
-      break;
-    if(/propietario/i.test(l)) break;
-    if(l.length>1) contenido.push(l);
-  }
-
-  if(!contenido.length) return vacio;
-
-  let direccion=[];
-  let codigoPostal="";
-  let localidad="";
-
-  for(let i=1;i<contenido.length;i++) {
-    const l=contenido[i];
-
-    // Códigos postales españoles y portugueses
-    const cp=l.match(/\b(\d{5}|\d{4}(?:[- ]\d{3})?)\b/);
-
-    if(cp) {
-      codigoPostal=cp[1];
-      localidad=l.replace(cp[0],"")
-        .replace(/[,;]\s*$/,"")
-        .trim();
-
-      const siguiente=contenido[i+1]||"";
-
-      if(
-        /\b(portugal|españa|espana|castell[oó]n|valencia|alicante|madrid|barcelona|gipuzkoa|guipuzcoa|navarra)\b/i.test(siguiente) &&
-        !/^(tel|telf|telefono|nif|cif|fax)\b/i.test(siguiente)
-      ) {
-        localidad=(localidad+" "+siguiente).trim();
-      }
-      break;
-    }
-
-    direccion.push(l);
-  }
+  const palabrasCabecera = await palabrasOCR(cabecera,"11");
+  const palets = extraerPaletsColumna(
+    palabrasCabecera,cabecera.height
+  ) || paletsTexto(textoCabecera);
 
   return {
-    destinatario:limpiarNombre(contenido[0]),
-    direccion:direccion.join(" ").trim(),
-    codigoPostal,
-    localidad
+    metodo:"OCR",
+    numeroSalida:extraerSalida(textoCabecera),
+    destinatario:extraerDestinatario(textoDestino),
+    cajas:totales.cajas,
+    kilosBrutos:totales.kilosBrutos,
+    palets,
+    fechaEntrega:extraerFecha(textoCabecera),
+    textoTabla
   };
 }
 
-function extraerPalets(texto) {
-  const limpio=String(texto||"")
-    .toUpperCase().replace(/\s+/g," ");
-
-  const patrones=[
-    /ORDEN\s+DE\s+CARGA.{0,100}?(\d{1,3})\s*PALETS?/i,
-    /ORDEN\s+DE\s+CARGA.{0,100}?(\d{1,3})\s*PALET\b/i,
-    /(\d{1,3})\s*PALETS?/i
-  ];
-
-  for(const p of patrones) {
-    const m=limpio.match(p);
-    if(m) return m[1];
-  }
-  return "";
-}
-
-function buscarPaletsObservaciones(texto) {
-  const t=String(texto||"")
-    .toUpperCase().replace(/\s+/g," ");
-
-  const m=t.match(
-    /COMENTARIOS?\s+DE\s+CARGA.{0,80}?(\d{1,3})\s*PALETS?/i
-  );
-  return m ? m[1] : "";
-}
-
-function normalizarFecha(fecha) {
-  return String(fecha||"").replace(/[.-]/g,"/");
-}
-
-function extraerFechaEntrega(texto) {
-  const limpio=String(texto||"")
-    .replace(/\n/g," ")
-    .replace(/\s+/g," ");
-
-  const m=limpio.match(
-    /FECHA\s*(?:DE\s*)?ENTREGA\s*[:\-]?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i
+async function procesarDigital(pagina,palabras) {
+  const viewport = pagina.getViewport({scale:1});
+  const cabecera = extraerCabeceraDigital(
+    palabras,viewport.height
   );
 
-  if(m) return normalizarFecha(m[1]);
-
-  const lineas=limpiarTextoOCR(texto).split("\n");
-
-  for(let i=0;i<lineas.length;i++) {
-    if(!/fecha\s*(?:de\s*)?entrega/i.test(lineas[i]))
-      continue;
-
-    for(const linea of [lineas[i],lineas[i+1]||""]) {
-      const fecha=linea.match(
-        /(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/
-      );
-      if(fecha) return normalizarFecha(fecha[1]);
-    }
-  }
-  return "";
-}
-
-/* =====================================
-   NUEVO EXTRACTOR: CAJAS Y KILOS
-
-   1. Localiza la palabra Total.
-   2. Detecta las columnas de la tabla.
-   3. Lee solo las celdas Cajas y Kg brutos.
-   4. Compara dos lecturas independientes.
-   5. Si no coinciden, deja el campo vacío.
-===================================== */
-
-function normalizarCantidad(texto,esPeso) {
-  const s=String(texto||"").replace(/\s/g,"").trim();
-
-  if(!/^\d[\d.,]*$/.test(s)) return "";
-
-  if(!esPeso) {
-    if(!/^\d{1,6}$/.test(s) &&
-       !/^\d{1,3}(?:\.\d{3})+$/.test(s))
-      return "";
-
-    const n=Number(s.replace(/\./g,""));
-    return Number.isInteger(n) && n>=0 && n<1000000
-      ? String(n) : "";
-  }
-
-  // Pesos: 470,53 / 594,00 / 1.890,00 / 2.520,00
-  if(/^\d{1,3}(?:\.\d{3})*,\d{2}$/.test(s))
-    return s;
-
-  if(/^\d{1,6},\d{2}$/.test(s))
-    return s;
-
-  if(/^\d{1,6}\.\d{2}$/.test(s))
-    return s.replace(".",",");
-
-  return "";
-}
-
-async function localizarTotal(canvasPagina) {
-  const H=canvasPagina.height;
-
-  const izquierdo=crearRecorte(
-    canvasPagina,.035,.35,.32,.49
-  );
-
-  for(const modo of ["11","6"]) {
-    await ocrWorker.setParameters({
-      tessedit_pageseg_mode:modo,
-      tessedit_char_whitelist:""
-    });
-
-    const resultado=await ocrWorker.recognize(
-      izquierdo,{}, {tsv:true}
-    );
-
-    const tsv=resultado.data.tsv||"";
-
-    const palabras=tsv.split(/\r?\n/).slice(1)
-      .map(l=>l.split("\t"))
-      .filter(c=>c.length>=12)
-      .map(c=>({
-        texto:(c.slice(11).join(" ")||"").trim(),
-        x:Number(c[6]),
-        y:Number(c[7]),
-        alto:Number(c[9])
-      }));
-
-    const totales=palabras.filter(p=>
-      /^['‘{(]?t[o0]ta[l1i][.:]?$/i.test(p.texto) &&
-      p.alto>5 &&
-      p.x<izquierdo.width*.45
-    );
-
-    if(totales.length) {
-      const fila=totales[totales.length-1];
-
-      return {
-        y:Math.round(H*.35+fila.y),
-        alto:Math.max(12,fila.alto)
-      };
-    }
-  }
-
-  return null;
-}
-
-function detectarColumnas(canvas,y,alto) {
-  const W=canvas.width,H=canvas.height;
-  const y0=Math.max(0,Math.floor(y-alto*.3));
-  const y1=Math.min(H,Math.ceil(y+alto*1.5));
-
-  if(y1-y0<10) return null;
-
-  const ctx=canvas.getContext("2d",{
-    willReadFrequently:true
-  });
-
-  const imagen=ctx.getImageData(
-    0,y0,W,y1-y0
-  );
-
-  const pixels=imagen.data;
-  const altura=imagen.height;
-
-  let limites=[];
-  let inicio=-1;
-
-  for(
-    let x=Math.floor(W*.20);
-    x<Math.floor(W*.96);
-    x++
-  ) {
-    let oscuros=0;
-
-    for(let j=0;j<altura;j++) {
-      const k=(j*W+x)*4;
-
-      if(
-        pixels[k]<125 &&
-        pixels[k+1]<125 &&
-        pixels[k+2]<125
-      ) oscuros++;
-    }
-
-    const esLinea=oscuros/altura>=.60;
-
-    if(esLinea && inicio<0) inicio=x;
-
-    if(!esLinea && inicio>=0) {
-      limites.push(Math.round((inicio+x-1)/2));
-      inicio=-1;
-    }
-  }
-
-  if(inicio>=0) limites.push(inicio);
-
-  // Agrupar rayas próximas
-  limites=limites.filter(
-    (x,i,a)=>i===0 || x-a[i-1]>5
-  );
-
-  if(limites.length<6) return null;
-
-  limites=limites.slice(-6);
-
-  const anchuras=limites.slice(1)
-    .map((x,i)=>x-limites[i]);
-
-  if(anchuras.some(a=>
-    a<W*.025 || a>W*.17
-  )) return null;
-
-  return limites;
-}
-
-async function leerCeldaTotal(
-  canvas,izquierda,derecha,y,alto,esPeso
-) {
-  const H=canvas.height;
-  const lecturas=[];
-
-  // Dos recortes ligeramente distintos
-  for(const margen of [.015,.06]) {
-    const espacio=derecha-izquierda;
-
-    const x=Math.round(
-      izquierda+espacio*margen
-    );
-
-    const w=Math.round(
-      espacio*(1-2*margen)
-    );
-
-    const arriba=Math.max(
-      0,Math.round(y-alto*.4)
-    );
-
-    const abajo=Math.min(
-      H,Math.round(y+alto*1.5)
-    );
-
-    if(w<12 || abajo-arriba<10)
-      return "";
-
-    const recorte=document.createElement("canvas");
-    recorte.width=w;
-    recorte.height=abajo-arriba;
-
-    const ctx=recorte.getContext("2d");
-    ctx.fillStyle="white";
-    ctx.fillRect(0,0,w,recorte.height);
-
-    ctx.drawImage(
-      canvas,
-      x,arriba,w,abajo-arriba,
-      0,0,w,recorte.height
-    );
-
-    await ocrWorker.setParameters({
-      tessedit_pageseg_mode:"6",
-      tessedit_char_whitelist:"0123456789.,"
-    });
-
-    const resultado=await ocrWorker.recognize(recorte);
-
-    const valor=normalizarCantidad(
-      (resultado.data.text||"").replace(/\s+/g,""),
-      esPeso
-    );
-
-    if(valor) lecturas.push(valor);
-  }
-
-  await ocrWorker.setParameters({
-    tessedit_char_whitelist:""
-  });
-
-  if(
-    lecturas.length!==2 ||
-    lecturas[0]!==lecturas[1]
-  ) return "";
-
-  return lecturas[0];
-}
-
-async function extraerTotalesPorColumnas(canvas) {
-  const vacio={
-    cajas:"",
-    kilosBrutos:""
+  return {
+    metodo:"TEXTO PDF",
+    numeroSalida:extraerSalida(
+      palabras.map(p=>p.texto).join(" ")
+    ),
+    destinatario:extraerDestinatario(
+      extraerDestinatarioDigital(
+        palabras,viewport.width,viewport.height
+      )
+    ),
+    ...extraerFilaTotal(palabras),
+    palets:extraerPaletsColumna(
+      palabras,viewport.height
+    ),
+    fechaEntrega:extraerFecha(cabecera)
   };
-
-  try {
-    const total=await localizarTotal(canvas);
-
-    if(!total) return vacio;
-
-    const limites=detectarColumnas(
-      canvas,total.y,total.alto
-    );
-
-    if(!limites) return vacio;
-
-    /*
-      Límites detectados de derecha a izquierda:
-
-      Descripción | Cajas | Unidades |
-      Kg netos | Kg brutos | Caducidad
-
-      Entre límites [0] y [1]: CAJAS
-      Entre límites [3] y [4]: KG BRUTOS
-    */
-
-    const cajas=await leerCeldaTotal(
-      canvas,
-      limites[0],
-      limites[1],
-      total.y,
-      total.alto,
-      false
-    );
-
-    const kilosBrutos=await leerCeldaTotal(
-      canvas,
-      limites[3],
-      limites[4],
-      total.y,
-      total.alto,
-      true
-    );
-
-    return {cajas,kilosBrutos};
-
-  } catch(error) {
-    console.warn(
-      "Error en extracción de totales:",
-      error
-    );
-
-    try {
-      await ocrWorker.setParameters({
-        tessedit_char_whitelist:""
-      });
-    } catch(e) {}
-
-    return vacio;
-  }
 }
 
-/* ============================
-   PROCESAMIENTO PRINCIPAL
-============================ */
+/* =========================================
+   PROCESAMIENTO GENERAL
+========================================= */
 
-async function procesarPDF() {
-  if(
-    !selectedFile ||
-    !maestroDestinatarios.length ||
+async function procesar() {
+  if (
+    !pdfSeleccionado ||
+    !maestro.length ||
     procesando
   ) return;
 
-  procesando=true;
-  processBtn.disabled=true;
-  exportBtn.disabled=true;
-
-  resultados=[];
-  resultsContainer.innerHTML="";
-  ocultarMensaje();
+  procesando = true;
+  actualizarBotones();
+  limpiarResultados();
 
   try {
-    actualizarProgreso(0,"Cargando PDF...");
-    statusTitle.textContent="Preparando reconocimiento OCR";
+    progreso(0,"Abriendo PDF...");
+    $("tituloProgreso").textContent =
+      "Procesando albaranes";
 
-    const datos=new Uint8Array(
-      await selectedFile.arrayBuffer()
+    const datos = new Uint8Array(
+      await pdfSeleccionado.arrayBuffer()
     );
 
-    const pdf=await pdfjsLib.getDocument({
+    const pdf = await pdfjsLib.getDocument({
       data:datos
     }).promise;
 
-    ocrWorker=await Tesseract.createWorker("spa");
+    let actual = null;
 
-    let albaranActual=null;
-
-    for(
-      let numeroPagina=1;
-      numeroPagina<=pdf.numPages;
-      numeroPagina++
-    ) {
-      actualizarProgreso(
-        (numeroPagina-1)/pdf.numPages*100,
-        `Analizando página ${numeroPagina} de ${pdf.numPages}...`
+    for (let n=1;n<=pdf.numPages;n++) {
+      progreso(
+        (n-1)/pdf.numPages*100,
+        `Página ${n} de ${pdf.numPages}`
       );
 
-      const pagina=await pdf.getPage(numeroPagina);
-      const viewport=pagina.getViewport({scale:3});
+      const pagina = await pdf.getPage(n);
+      const palabras = await obtenerPalabrasPDF(pagina);
 
-      const canvas=document.createElement("canvas");
-      canvas.width=Math.floor(viewport.width);
-      canvas.height=Math.floor(viewport.height);
+      const tieneTexto = palabras.length>45 &&
+        palabras.some(p=>/sal\d{6,}/i.test(p.texto));
 
-      await pagina.render({
-        canvasContext:canvas.getContext("2d",{
-          willReadFrequently:true
-        }),
-        viewport
-      }).promise;
+      const datosPagina = tieneTexto
+        ? await procesarDigital(pagina,palabras)
+        : await procesarEscaneado(pagina);
 
-      const zonaCabecera=crearRecorte(
-        canvas,.035,.235,.94,.17
-      );
+      if (datosPagina.numeroSalida) {
+        const d = datosPagina.destinatario;
 
-      const textoCabecera=await reconocer(
-        zonaCabecera,"6"
-      );
-
-      const numeroSalida=extraerNumeroSalida(
-        textoCabecera
-      );
-
-      const zonaDestinatario=crearRecorte(
-        canvas,.54,.135,.445,.17
-      );
-
-      const textoDestinatario=await reconocer(
-        zonaDestinatario,"6"
-      );
-
-      const zonaTabla=crearRecorte(
-        canvas,.035,.35,.93,.57
-      );
-
-      const textoTabla=await reconocer(zonaTabla,"6");
-
-      // Nuevo sistema de lectura
-      const totalesPagina=
-        await extraerTotalesPorColumnas(canvas);
-
-      if(numeroSalida) {
-        const datosDestino=
-          extraerDatosDestinatario(textoDestinatario);
-
-        let palets=extraerPalets(textoCabecera);
-
-        if(!palets) {
-          palets=buscarPaletsObservaciones(textoTabla);
-        }
-
-        const nuevo={
-          destinatario:datosDestino.destinatario,
-          direccion:datosDestino.direccion,
-          codigoPostal:datosDestino.codigoPostal,
-          localidad:datosDestino.localidad,
-          cajas:totalesPagina.cajas,
-          kilosBrutos:totalesPagina.kilosBrutos,
-          palets,
-          numeroSalida,
-          fechaEntrega:extraerFechaEntrega(textoCabecera),
-          pagina:numeroPagina
+        const nuevo = {
+          destinatario:d.destinatario,
+          direccion:d.direccion,
+          codigoPostal:d.codigoPostal,
+          localidad:d.localidad,
+          cajas:datosPagina.cajas,
+          kilosBrutos:datosPagina.kilosBrutos,
+          palets:datosPagina.palets,
+          numeroSalida:datosPagina.numeroSalida,
+          fechaEntrega:datosPagina.fechaEntrega,
+          pagina:n,
+          metodo:datosPagina.metodo
         };
 
-        const existente=resultados.find(
-          r=>r.numeroSalida===numeroSalida
+        const existente = registros.find(r=>
+          r.numeroSalida===nuevo.numeroSalida
         );
 
-        if(!existente) {
-          resultados.push(nuevo);
-          albaranActual=nuevo;
+        if (existente) {
+          actual = existente;
+
+          for (const campo of [
+            "cajas","kilosBrutos","palets"
+          ]) {
+            if (!actual[campo] && nuevo[campo])
+              actual[campo] = nuevo[campo];
+          }
         } else {
-          albaranActual=existente;
+          registros.push(nuevo);
+          actual = nuevo;
         }
 
-      } else if(albaranActual) {
-        // Página de continuación
-        if(
-          !albaranActual.cajas &&
-          totalesPagina.cajas
-        ) {
-          albaranActual.cajas=totalesPagina.cajas;
-        }
-
-        if(
-          !albaranActual.kilosBrutos &&
-          totalesPagina.kilosBrutos
-        ) {
-          albaranActual.kilosBrutos=
-            totalesPagina.kilosBrutos;
-        }
-
-        if(!albaranActual.palets) {
-          const p=buscarPaletsObservaciones(textoTabla);
-          if(p) albaranActual.palets=p;
+      } else if (actual) {
+        for (const campo of ["cajas","kilosBrutos"]) {
+          if (!actual[campo] && datosPagina[campo])
+            actual[campo] = datosPagina[campo];
         }
       }
 
-      actualizarProgreso(
-        numeroPagina/pdf.numPages*100,
-        `Página ${numeroPagina}/${pdf.numPages}. Albaranes: ${resultados.length}.`
+      progreso(
+        n/pdf.numPages*100,
+        `Página ${n}/${pdf.numPages} · ${registros.length} albaranes`
       );
     }
 
-    await ocrWorker.terminate();
-    ocrWorker=null;
+    if (!registros.length)
+      throw new Error("No se detectaron números de salida SAL.");
 
-    if(!resultados.length) {
-      throw new Error(
-        "No se han detectado albaranes en el PDF."
-      );
-    }
+    vincular();
+    mostrarTabla();
 
-    vincularDestinatarios();
-    renderizarResultados();
+    $("btnExportar").disabled = false;
+    $("tituloProgreso").textContent = "Proceso finalizado";
 
-    const exactas=resultados.filter(
-      r=>r.estadoVinculacion==="EXACTA"
-    ).length;
-
-    const aproximadas=resultados.filter(
-      r=>r.estadoVinculacion==="APROXIMADA"
-    ).length;
-
-    const sin=resultados.filter(
-      r=>r.estadoVinculacion==="SIN COINCIDENCIA"
-    ).length;
-
-    actualizarProgreso(
-      100,"Extracción y vinculación finalizadas."
-    );
-
-    statusTitle.textContent="Proceso finalizado";
-
-    mostrarMensaje(
-      `Proceso terminado: ${resultados.length} albaranes. `+
-      `${exactas} exactos, ${aproximadas} aproximados y `+
-      `${sin} sin coincidencia. Revisa los campos vacíos.`,
+    mensaje(
+      `${registros.length} albaranes detectados. `+
+      "Revisa las cantidades y las coincidencias aproximadas antes de exportar.",
       "info"
     );
 
-    exportBtn.disabled=false;
-
-  } catch(error) {
-    console.error(error);
-
-    if(ocrWorker) {
-      try {
-        await ocrWorker.terminate();
-      } catch(e) {}
-      ocrWorker=null;
+  } catch(e) {
+    console.error(e);
+    mensaje("Error: "+e.message,"error");
+  } finally {
+    if (workerOCR) {
+      try {await workerOCR.terminate();} catch(e){}
+      workerOCR = null;
     }
 
-    mostrarMensaje(
-      "Error al procesar: "+error.message,
-      "error"
-    );
-
-  } finally {
-    procesando=false;
-    actualizarBotonProcesar();
+    procesando = false;
+    actualizarBotones();
   }
 }
 
-/* ============================
-   TABLA EDITABLE
-============================ */
+/* =========================================
+   TABLA DE RESULTADOS
+========================================= */
 
-function escaparHTML(valor) {
-  return String(valor??"")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-}
-
-function estaCompleto(r) {
+function completo(r) {
   return Boolean(
     r.destinatario &&
     r.direccion &&
@@ -1352,160 +1098,133 @@ function estaCompleto(r) {
   );
 }
 
-function renderizarResultados() {
-  let html=`
-  <div class="table-wrap">
+function claseEstado(estado) {
+  if (estado==="EXACTA") return "exacta";
+  if (estado==="APROXIMADA") return "aproximada";
+  if (estado==="MANUAL") return "manual";
+  return "sin-coincidencia";
+}
+
+function mostrarTabla() {
+  let html = `
+  <div class="tabla-contenedor">
   <table>
-    <thead>
-      <tr>
-        <th>Destinatario extraído</th>
-        <th>Dirección</th>
-        <th>Código postal</th>
-        <th>Localidad extraída</th>
-        <th>Total cajas</th>
-        <th>Kilos brutos</th>
-        <th>Palets</th>
-        <th>Nº albarán</th>
-        <th>Fecha entrega</th>
-        <th>Destinatario maestro (editable)</th>
-        <th>Población maestro</th>
-        <th>TIERS</th>
-        <th>Estado vinculación</th>
-        <th>Página</th>
-        <th>Estado datos</th>
-      </tr>
-    </thead>
-    <tbody>`;
+  <thead>
+  <tr>
+    <th>Destinatario extraído</th>
+    <th>Dirección</th>
+    <th>Código postal</th>
+    <th>Localidad extraída</th>
+    <th>Total cajas</th>
+    <th>Kilos brutos</th>
+    <th>Palets</th>
+    <th>Nº albarán</th>
+    <th>Fecha entrega</th>
+    <th>Destinatario maestro</th>
+    <th>Población maestro</th>
+    <th>TIERS</th>
+    <th>Estado vinculación</th>
+    <th>Página</th>
+    <th>Estado datos</th>
+  </tr>
+  </thead>
+  <tbody>`;
 
-  resultados.forEach((r,index)=>{
-    const completo=estaCompleto(r);
-    const estado=r.estadoVinculacion||"SIN COINCIDENCIA";
+  registros.forEach((r,i)=>{
+    const campo = (nombre,ancho="") =>
+      `<input class="${ancho}" data-index="${i}" data-campo="${nombre}" value="${escapar(r[nombre])}">`;
 
-    const clase=estado==="EXACTA" ? "exact" :
-      estado==="APROXIMADA" ? "fuzzy" :
-      estado==="MANUAL" ? "manual" : "none";
-
-    const opciones=[
+    const opciones = [
       `<option value="">-- Sin asignar --</option>`,
-      ...maestroDestinatarios.map((m,i)=>
-        `<option value="${i}" ${String(i)===String(r.indiceMaestro)?"selected":""}>${escaparHTML(m.destinatario)} — ${escaparHTML(m.poblacion)} (${escaparHTML(m.tiers)})</option>`
+      ...maestro.map((m,j)=>
+        `<option value="${j}" ${String(j)===String(r.indiceMaestro)?"selected":""}>${escapar(m.destinatario)} — ${escapar(m.poblacion)} (${escapar(m.tiers)})</option>`
       )
     ].join("");
 
-    const campo=(nombre,ancho="")=>
-      `<input class="${ancho}" data-index="${index}" data-field="${nombre}" value="${escaparHTML(r[nombre])}">`;
-
-    html+=`
-      <tr class="${completo?"complete":"review"}">
-        <td>${campo("destinatario","wide")}</td>
-        <td>${campo("direccion","wide")}</td>
-        <td>${campo("codigoPostal")}</td>
-        <td>${campo("localidad","wide")}</td>
-        <td>${campo("cajas")}</td>
-        <td>${campo("kilosBrutos")}</td>
-        <td>${campo("palets")}</td>
-        <td>${campo("numeroSalida")}</td>
-        <td>${campo("fechaEntrega")}</td>
-        <td><select data-match-index="${index}">${opciones}</select></td>
-        <td>${escaparHTML(r.poblacionMaestro||"—")}</td>
-        <td><strong>${escaparHTML(r.tiers||"—")}</strong></td>
-        <td><span class="match-pill ${clase}">${escaparHTML(estado)}</span></td>
-        <td class="page-cell">${r.pagina}</td>
-        <td>${completo?"Completo":"Revisar"}</td>
-      </tr>`;
+    html += `
+    <tr class="${completo(r)?"completo":"revisar"}">
+      <td>${campo("destinatario","ancho")}</td>
+      <td>${campo("direccion","ancho")}</td>
+      <td>${campo("codigoPostal")}</td>
+      <td>${campo("localidad","ancho")}</td>
+      <td>${campo("cajas")}</td>
+      <td>${campo("kilosBrutos")}</td>
+      <td>${campo("palets")}</td>
+      <td>${campo("numeroSalida")}</td>
+      <td>${campo("fechaEntrega")}</td>
+      <td><select data-select="${i}">${opciones}</select></td>
+      <td>${escapar(r.poblacionMaestro||"—")}</td>
+      <td><strong>${escapar(r.tiers||"—")}</strong></td>
+      <td><span class="estado ${claseEstado(r.estadoVinculacion)}">${escapar(r.estadoVinculacion)}</span></td>
+      <td>${r.pagina}</td>
+      <td>${completo(r)?"Completo":"Revisar"}</td>
+    </tr>`;
   });
 
-  html+="</tbody></table></div>";
-  resultsContainer.innerHTML=html;
+  html += "</tbody></table></div>";
 
-  resultsContainer.querySelectorAll(
+  $("resultados").innerHTML = html;
+
+  $("resultados").querySelectorAll(
     "input[data-index]"
   ).forEach(input=>{
     input.addEventListener("input",e=>{
-      const i=Number(e.target.dataset.index);
-      const campo=e.target.dataset.field;
+      const i = Number(e.target.dataset.index);
+      const campo = e.target.dataset.campo;
 
-      resultados[i][campo]=e.target.value;
+      registros[i][campo] = e.target.value;
 
-      const fila=e.target.closest("tr");
-      const completo=estaCompleto(resultados[i]);
+      const fila = e.target.closest("tr");
+      const ok = completo(registros[i]);
 
-      fila.classList.toggle("complete",completo);
-      fila.classList.toggle("review",!completo);
-
-      fila.lastElementChild.textContent=
-        completo?"Completo":"Revisar";
+      fila.classList.toggle("completo",ok);
+      fila.classList.toggle("revisar",!ok);
+      fila.lastElementChild.textContent =
+        ok?"Completo":"Revisar";
 
       actualizarResumen();
     });
   });
 
-  resultsContainer.querySelectorAll(
-    "select[data-match-index]"
+  $("resultados").querySelectorAll(
+    "select[data-select]"
   ).forEach(select=>{
     select.addEventListener("change",e=>{
-      const i=Number(e.target.dataset.matchIndex);
-      const valor=e.target.value;
-
-      if(valor==="") {
-        aplicarCoincidencia(resultados[i],null);
-      } else {
-        aplicarCoincidencia(
-          resultados[i],
-          {
-            indice:Number(valor),
-            candidato:maestroDestinatarios[Number(valor)],
-            similitudNombre:1
-          },
-          true
-        );
-      }
-
-      renderizarResultados();
+      const i = Number(e.target.dataset.select);
+      asignarMaestro(registros[i],e.target.value,true);
+      mostrarTabla();
     });
   });
 
+  $("resumen").style.display = "flex";
+  $("leyenda").style.display = "flex";
   actualizarResumen();
-
-  document.getElementById("summary").style.display="flex";
-  document.getElementById("legend").style.display="flex";
 }
 
 function actualizarResumen() {
-  const poner=(id,valor)=>
-    document.getElementById(id).textContent=valor;
+  const contar = estado => registros.filter(r=>
+    r.estadoVinculacion===estado
+  ).length;
 
-  const completos=resultados.filter(estaCompleto).length;
+  const completos = registros.filter(completo).length;
 
-  poner("totalAlbaranes",resultados.length);
-  poner("completeCount",completos);
-  poner("reviewCount",resultados.length-completos);
-
-  poner("exactCount",resultados.filter(
-    r=>r.estadoVinculacion==="EXACTA"
-  ).length);
-
-  poner("fuzzyCount",resultados.filter(
-    r=>r.estadoVinculacion==="APROXIMADA"
-  ).length);
-
-  poner("noMatchCount",resultados.filter(
-    r=>r.estadoVinculacion==="SIN COINCIDENCIA"
-  ).length);
-
-  poner("manualCount",resultados.filter(
-    r=>r.estadoVinculacion==="MANUAL"
-  ).length);
+  $("nAlbaranes").textContent = registros.length;
+  $("nCompletos").textContent = completos;
+  $("nRevisar").textContent = registros.length-completos;
+  $("nExactas").textContent = contar("EXACTA");
+  $("nAproximadas").textContent = contar("APROXIMADA");
+  $("nSinCoincidencia").textContent =
+    contar("SIN COINCIDENCIA");
 }
 
-/* ============================
-   EXPORTACIÓN A EXCEL
-============================ */
+/* =========================================
+   EXPORTAR EXCEL
+========================================= */
 
 function exportarExcel() {
-  if(!resultados.length) return;
+  if (!registros.length) return;
 
-  const filas=resultados.map(r=>({
+  const filas = registros.map(r=>({
     "Destinatario":r.destinatario,
     "Dirección":r.direccion,
     "Código postal":r.codigoPostal,
@@ -1519,26 +1238,24 @@ function exportarExcel() {
     "Población maestro":r.poblacionMaestro,
     "TIERS":r.tiers,
     "Estado vinculación":r.estadoVinculacion,
-    "Similitud destinatario":r.similitud
-      ? Math.round(r.similitud*100)+"%" : ""
+    "Método de lectura":r.metodo
   }));
 
-  const hoja=XLSX.utils.json_to_sheet(filas);
+  const hoja = XLSX.utils.json_to_sheet(filas);
 
-  hoja["!cols"]=[
+  hoja["!cols"] = [
     {wch:35},{wch:40},{wch:14},{wch:35},
-    {wch:15},{wch:18},{wch:15},{wch:22},
+    {wch:15},{wch:18},{wch:14},{wch:22},
     {wch:18},{wch:35},{wch:25},{wch:16},
-    {wch:22},{wch:20}
+    {wch:22},{wch:18}
   ];
 
-  const libro=XLSX.utils.book_new();
-
+  const libro = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(
     libro,hoja,"Inlet Albaranes"
   );
 
-  const fecha=new Date().toISOString().slice(0,10);
+  const fecha = new Date().toISOString().slice(0,10);
 
   XLSX.writeFile(
     libro,
@@ -1546,39 +1263,25 @@ function exportarExcel() {
   );
 }
 
-/* ============================
-   LIMPIAR APLICACIÓN
-============================ */
+/* =========================================
+   LIMPIAR
+========================================= */
 
 function limpiar() {
-  if(procesando) return;
+  if (procesando) return;
 
-  selectedFile=null;
-  selectedMasterFile=null;
-  maestroDestinatarios=[];
-  resultados=[];
+  pdfSeleccionado = null;
+  maestroSeleccionado = null;
+  maestro = [];
 
-  pdfInput.value="";
-  masterInput.value="";
+  $("archivoPdf").value = "";
+  $("archivoMaestro").value = "";
+  $("nombrePdf").textContent = "Ningún PDF seleccionado";
+  $("nombreMaestro").textContent = "Ningún maestro seleccionado";
 
-  document.getElementById("fileName").textContent=
-    "Ningún PDF seleccionado";
-
-  document.getElementById("masterFileName").textContent=
-    "Ningún maestro seleccionado";
-
-  processBtn.disabled=true;
-  exportBtn.disabled=true;
-
-  resultsContainer.innerHTML="";
-  statusBox.style.display="none";
-
-  document.getElementById("summary").style.display="none";
-  document.getElementById("legend").style.display="none";
-
-  ocultarMensaje();
+  limpiarResultados();
+  actualizarBotones();
 }
-
 </script>
 </body>
 </html>
