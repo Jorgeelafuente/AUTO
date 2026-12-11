@@ -1,0 +1,4112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INLET ALBARANES COMPLETO</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+:root {
+  --azul:#0078c8;
+  --oscuro:#005a9e;
+  --fondo:#f2f5f8;
+  --borde:#d9e1ea;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--fondo);
+  font-family:"Segoe UI",Arial,sans-serif;
+  color:#253344;
+}
+header {
+  background:var(--azul);
+  padding:15px 25px;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-weight:600;
+}
+button {
+  background:var(--azul);
+  color:white;
+  border:0;
+  border-radius:5px;
+  padding:11px 16px;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover {filter:brightness(.92)}
+button:disabled {opacity:.5;cursor:not-allowed}
+.volver {background:white;color:var(--azul)}
+.exportar {background:#16834a}
+.limpiar {background:#596979}
+.gestion {background:#005a9e}
+main {
+  max-width:1550px;
+  margin:25px auto;
+  padding:25px;
+  background:white;
+  border-radius:8px;
+  box-shadow:0 4px 20px #0001;
+}
+h1 {
+  margin-top:0;
+  color:var(--oscuro);
+  border-bottom:2px solid var(--azul);
+  padding-bottom:12px;
+}
+h2 {
+  color:var(--oscuro);
+  font-size:19px;
+}
+.descripcion {
+  color:#576574;
+  line-height:1.5;
+}
+.controles {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin:22px 0;
+}
+.archivo {
+  font-size:12px;
+  color:#596979;
+  max-width:230px;
+  overflow-wrap:anywhere;
+}
+input[type=file] {display:none}
+.progreso {
+  display:none;
+  margin:20px 0;
+  padding:15px;
+  background:#edf5fc;
+  border:1px solid #c9dfef;
+  border-radius:6px;
+}
+.barra-fondo {
+  height:12px;
+  background:#d8e6f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.barra {
+  height:100%;
+  width:0%;
+  background:var(--azul);
+  transition:width .2s;
+}
+#mensaje {
+  display:none;
+  margin:15px 0;
+  padding:12px;
+  border-radius:5px;
+}
+#mensaje.info {
+  display:block;
+  background:#e8f2fb;
+}
+#mensaje.error {
+  display:block;
+  background:#f8d7da;
+  color:#842029;
+}
+.resumen {
+  display:none;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:20px 0;
+}
+.indicador {
+  border:1px solid var(--borde);
+  background:#f5f7fa;
+  border-radius:6px;
+  padding:13px;
+  min-width:140px;
+}
+.indicador strong {
+  display:block;
+  font-size:23px;
+  color:var(--oscuro);
+}
+.indicador span {
+  font-size:12px;
+  color:#657;
+}
+.tabla-contenedor {
+  overflow-x:auto;
+  margin-top:20px;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:2600px;
+  font-size:13px;
+}
+th {
+  background:var(--azul);
+  color:white;
+  padding:10px;
+  text-align:left;
+  white-space:nowrap;
+}
+td {
+  padding:7px;
+  border-bottom:1px solid var(--borde);
+}
+tr.completo {background:#e6f4ea}
+tr.revisar {background:#fff3cd}
+tr.omitir {background:#eee}
+td input,td select {
+  width:100%;
+  min-width:85px;
+  padding:7px;
+  border:1px solid #cbd5df;
+  border-radius:4px;
+  background:white;
+  font:inherit;
+}
+td select {min-width:230px}
+td input.ancho {min-width:180px}
+td input.pendiente {
+  border:1px solid #d99a22;
+  background:#fffaf0;
+}
+td input[readonly] {
+  background:#e8eef4;
+}
+.estado {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+  font-weight:600;
+  font-size:12px;
+}
+.exacta {
+  background:#d1e7dd;
+  color:#0f5132;
+}
+.aproximada {
+  background:#ffe5c2;
+  color:#854d0e;
+}
+.manual {
+  background:#dbeafe;
+  color:#1e40af;
+}
+.sin-coincidencia {
+  background:#f8d7da;
+  color:#842029;
+}
+.neutral {
+  background:#e5e7eb;
+  color:#475569;
+}
+.leyenda {
+  display:none;
+  margin:15px 0;
+  gap:15px;
+  flex-wrap:wrap;
+  font-size:12px;
+}
+.leyenda span {
+  border:1px solid var(--borde);
+  padding:7px;
+  border-radius:4px;
+}
+#gestionTiers {
+  margin:18px 0;
+  padding:16px;
+  border:1px solid #c9dfef;
+  border-radius:6px;
+  background:#f7fbff;
+}
+#gestionTiers h2 {
+  margin:0 0 10px;
+}
+#gestionTiers table {
+  min-width:1200px;
+}
+#gestionTiers .acciones {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+#gestionTiers .nota {
+  font-size:13px;
+  color:#526373;
+  line-height:1.5;
+}
+#gestionTiers input {
+  min-width:130px;
+}
+#gestionTiers .errorlocal {
+  color:#842029;
+  white-space:pre-line;
+  font-weight:600;
+  margin:10px 0;
+}
+#gestionTiers .propuesta {
+  margin:8px 0;
+  padding:12px;
+  background:white;
+  border:1px solid #d9e1ea;
+  border-radius:4px;
+}
+#gestionTiers .propuesta select {
+  display:block;
+  width:100%;
+  margin-top:7px;
+  padding:8px;
+  border:1px solid #cbd5df;
+  border-radius:4px;
+}
+#propuestasTiers {
+  margin-top:25px;
+}
+@media(max-width:700px) {
+  main {margin:10px;padding:15px}
+  header {padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span>Sistema Operativo Interno</span>
+  <button class="volver" onclick="location.href='../menu.html'">
+    Volver
+  </button>
+</header>
+
+<main>
+
+<h1>INLET ALBARANES COMPLETO</h1>
+
+<p class="descripcion">
+  Extrae los albaranes del PDF y contrasta el destinatario,
+  la población y la dirección con el maestro completo de TIERS.
+  Permite completar los destinatarios pendientes y actualizar
+  progresivamente el maestro de destinos.
+</p>
+
+<div class="controles">
+
+  <button id="btnPdf">1. Subir PDF</button>
+  <input id="archivoPdf" type="file" accept=".pdf">
+  <span id="nombrePdf" class="archivo">
+    Ningún PDF seleccionado
+  </span>
+
+  <button id="btnMaestro">2. Subir maestro</button>
+  <input id="archivoMaestro" type="file" accept=".xlsx,.xls">
+  <span id="nombreMaestro" class="archivo">
+    Ningún maestro seleccionado
+  </span>
+
+  <button id="btnProcesar" disabled>
+    3. Procesar y vincular
+  </button>
+
+  <button id="btnExportar" class="exportar" disabled>
+    Exportar Excel
+  </button>
+
+  <button id="btnAnadirTiers" class="gestion" disabled>
+    Añadir Tiers
+  </button>
+
+  <button id="btnLimpiar" class="limpiar">
+    Limpiar
+  </button>
+
+</div>
+
+<div id="progreso" class="progreso">
+  <strong id="tituloProgreso">Preparando...</strong>
+
+  <div class="barra-fondo">
+    <div id="barraProgreso" class="barra"></div>
+  </div>
+
+  <small id="textoProgreso"></small>
+</div>
+
+<div id="mensaje"></div>
+
+<div id="resumen" class="resumen">
+
+  <div class="indicador">
+    <strong id="nAlbaranes">0</strong>
+    <span>Albaranes</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nCompletos">0</strong>
+    <span>Datos completos</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nRevisar">0</strong>
+    <span>Revisar extracción</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nCantidades">0</strong>
+    <span>Cajas y kilos reconocidos</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nExactas">0</strong>
+    <span>Coincidencias exactas</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nAproximadas">0</strong>
+    <span>Coincidencias aproximadas</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nSinCoincidencia">0</strong>
+    <span>Sin TIERS asignado</span>
+  </div>
+
+  <div class="indicador">
+    <strong id="nDirecciones">0</strong>
+    <span>Direcciones para completar</span>
+  </div>
+
+</div>
+
+<section id="gestionTiers" hidden></section>
+
+<div id="resultados"></div>
+
+<div id="leyenda" class="leyenda">
+  <span>Verde: datos completos</span>
+  <span>Amarillo: revisar datos</span>
+  <span>Sin dirección: coincidencia por nombre y población</span>
+  <span>Ambigua: seleccionar destino manualmente</span>
+  <span>Revisar dirección: comprobar calle o numeración</span>
+</div>
+
+</main>
+
+<script>
+"use strict";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+const $ = id => document.getElementById(id);
+
+const HOJA_MAESTRO = "TIERS DESTINO INLET";
+
+const CAMPOS_MAESTRO = [
+  "destinatario",
+  "direccion",
+  "poblacion",
+  "tiers"
+];
+
+let pdfSeleccionado = null;
+let maestroSeleccionado = null;
+let maestro = [];
+let registros = [];
+let workerOCR = null;
+let procesando = false;
+let paginaActual = 0;
+
+let modoTiers = false;
+let pendientesTiers = [];
+let propuestasDirecciones = [];
+
+/* =========================================
+   BOTONES Y ARCHIVOS
+========================================= */
+
+$("btnPdf").onclick = () => $("archivoPdf").click();
+
+$("btnMaestro").onclick =
+  () => $("archivoMaestro").click();
+
+$("btnProcesar").onclick = procesar;
+$("btnExportar").onclick = exportarExcel;
+$("btnLimpiar").onclick = limpiar;
+
+$("btnAnadirTiers").onclick = () => {
+  if (modoTiers) exportarNuevoMaestro();
+  else abrirGestionTiers();
+};
+
+$("archivoPdf").onchange = () => {
+  pdfSeleccionado = $("archivoPdf").files[0] || null;
+
+  $("nombrePdf").textContent =
+    pdfSeleccionado?.name || "Ningún PDF seleccionado";
+
+  limpiarResultados();
+  actualizarBotones();
+};
+
+$("archivoMaestro").onchange = async () => {
+  maestroSeleccionado =
+    $("archivoMaestro").files[0] || null;
+
+  maestro = [];
+
+  limpiarResultados();
+  actualizarBotones();
+
+  if (!maestroSeleccionado) {
+    $("nombreMaestro").textContent =
+      "Ningún maestro seleccionado";
+    return;
+  }
+
+  $("nombreMaestro").textContent =
+    maestroSeleccionado.name;
+
+  $("btnMaestro").disabled = true;
+
+  try {
+    maestro = await leerMaestro(maestroSeleccionado);
+
+    const conDireccion = maestro.filter(
+      m => limpio(m.direccion)
+    ).length;
+
+    const sinTiers = maestro.filter(
+      m => !limpio(m.tiers)
+    ).length;
+
+    mensaje(
+      `Maestro cargado correctamente: ${maestro.length} registros. ` +
+      `${conDireccion} con dirección y ${sinTiers} sin TIERS.`,
+      "info"
+    );
+
+  } catch (e) {
+    maestroSeleccionado = null;
+    maestro = [];
+    $("archivoMaestro").value = "";
+    $("nombreMaestro").textContent =
+      "Ningún maestro seleccionado";
+
+    mensaje(
+      "Error al cargar maestro: " + e.message,
+      "error"
+    );
+
+  } finally {
+    $("btnMaestro").disabled = false;
+    actualizarBotones();
+  }
+};
+
+function actualizarBotones() {
+  const bloqueado = procesando || modoTiers;
+
+  $("btnProcesar").disabled =
+    !pdfSeleccionado ||
+    !maestro.length ||
+    bloqueado;
+
+  $("btnPdf").disabled = bloqueado;
+  $("btnMaestro").disabled = bloqueado;
+  $("btnLimpiar").disabled = bloqueado;
+
+  $("btnExportar").disabled =
+    bloqueado || !registros.length;
+
+  const hayPendientes =
+    registros.some(r => !limpio(r.tiers));
+
+  const hayDirecciones =
+    obtenerPropuestasDirecciones().length > 0;
+
+  $("btnAnadirTiers").disabled =
+    procesando ||
+    (
+      !modoTiers &&
+      (
+        !registros.length ||
+        (!hayPendientes && !hayDirecciones)
+      )
+    );
+}
+
+function mensaje(texto,tipo="info") {
+  $("mensaje").className = tipo;
+  $("mensaje").textContent = texto;
+}
+
+function progreso(valor,texto) {
+  $("progreso").style.display = "block";
+
+  $("barraProgreso").style.width =
+    Math.max(0,Math.min(100,valor))+"%";
+
+  $("textoProgreso").textContent = texto;
+}
+
+function limpiarResultados() {
+  registros = [];
+
+  modoTiers = false;
+  pendientesTiers = [];
+  propuestasDirecciones = [];
+
+  $("gestionTiers").hidden = true;
+  $("gestionTiers").innerHTML = "";
+
+  $("resultados").hidden = false;
+  $("resultados").innerHTML = "";
+
+  $("btnAnadirTiers").textContent = "Añadir Tiers";
+  $("btnAnadirTiers").className = "gestion";
+  $("btnAnadirTiers").disabled = true;
+
+  $("btnExportar").disabled = true;
+  $("resumen").style.display = "none";
+  $("leyenda").style.display = "none";
+  $("progreso").style.display = "none";
+
+  $("mensaje").className = "";
+  $("mensaje").textContent = "";
+}
+
+/* =========================================
+   FUNCIONES GENERALES
+========================================= */
+
+function limpio(v) {
+  return String(v ?? "").trim();
+}
+
+function normalizar(s) {
+  return String(s ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function clave(s) {
+  return normalizar(s)
+    .replace(/[^a-z0-9]+/g," ")
+    .trim();
+}
+
+function codigoTiers(s) {
+  return limpio(s).toUpperCase();
+}
+
+function escapar(s) {
+  return String(s ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function fechaArchivo() {
+  return new Date().toISOString().slice(0,10);
+}
+
+/* =========================================
+   LECTURA DEL MAESTRO COMPLETO
+
+   HOJA: TIERS DESTINO INLET
+
+   A - DESTINATARIO
+   B - DIRECCIÓN
+   C - POBLACIÓN
+   D - TIERS
+========================================= */
+
+async function leerMaestro(archivo) {
+  const datos = new Uint8Array(
+    await archivo.arrayBuffer()
+  );
+
+  const libro = XLSX.read(datos,{
+    type:"array"
+  });
+
+  const nombre = libro.SheetNames.find(
+    n => normalizar(n) === normalizar(HOJA_MAESTRO)
+  );
+
+  if (!nombre) {
+    throw new Error(
+      'No existe la hoja "'+HOJA_MAESTRO+'".'
+    );
+  }
+
+  const filas = XLSX.utils.sheet_to_json(
+    libro.Sheets[nombre],
+    {
+      header:1,
+      defval:"",
+      raw:false
+    }
+  );
+
+  const encabezados =
+    CAMPOS_MAESTRO.map(normalizar);
+
+  const i = filas.findIndex((f,j) =>
+    j<10 &&
+    encabezados.every(h =>
+      f.map(normalizar).includes(h)
+    )
+  );
+
+  if (i<0) {
+    throw new Error(
+      "Faltan las columnas DESTINATARIO, DIRECCIÓN, POBLACIÓN o TIERS."
+    );
+  }
+
+  const columnas = encabezados.map(
+    h => filas[i].map(normalizar).indexOf(h)
+  );
+
+  const lista = filas.slice(i+1)
+    .map(f => Object.fromEntries(
+      CAMPOS_MAESTRO.map((c,j) => [
+        c,
+        limpio(f[columnas[j]])
+      ])
+    ))
+    .filter(r =>
+      CAMPOS_MAESTRO.some(c => r[c]!=="")
+    );
+
+  if (!lista.length) {
+    throw new Error("Maestro vacío.");
+  }
+
+  return lista;
+}
+
+/* =========================================
+   SIMILITUD DE TEXTOS
+========================================= */
+
+function similitud(a,b) {
+  if (a===b) return 1;
+  if (!a || !b) return 0;
+
+  let fila = Array.from(
+    {length:b.length+1},(_,i)=>i
+  );
+
+  for (let i=1;i<=a.length;i++) {
+    const nueva = [i];
+
+    for (let j=1;j<=b.length;j++) {
+      nueva[j] = Math.min(
+        nueva[j-1]+1,
+        fila[j]+1,
+        fila[j-1]+(a[i-1]===b[j-1]?0:1)
+      );
+    }
+
+    fila = nueva;
+  }
+
+  return 1-fila[b.length]/Math.max(a.length,b.length);
+}
+
+/* =========================================
+   COMPARACIÓN DE POBLACIONES
+========================================= */
+
+function normalizarLocalidad(s) {
+  return normalizar(s)
+    .replace(/\b\d{5}\b/g," ")
+    .replace(/\b(españa|espana)\b/g," ")
+    .replace(/[(),.;]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function similitudPoblacion(localidad,poblacion) {
+  const a = normalizarLocalidad(localidad);
+  const b = normalizarLocalidad(poblacion);
+
+  if (!a || !b) return 0;
+
+  if ((" "+a+" ").includes(" "+b+" ")) {
+    return 1;
+  }
+
+  let mejor = similitud(a,b);
+
+  for (const segmento of String(localidad).split(/[,;|]/)) {
+    mejor = Math.max(
+      mejor,
+      similitud(
+        normalizarLocalidad(segmento),
+        b
+      )
+    );
+  }
+
+  return mejor;
+}
+
+/* =========================================
+   NORMALIZACIÓN DE DIRECCIONES
+
+   C/ = Calle
+   Avda. = Avenida
+   Ctra. = Carretera
+   P.I. = Polígono industrial
+   Parc. = Parcela
+   S/N = Sin número
+========================================= */
+
+function normalizarDireccion(s) {
+  return normalizar(s)
+    .replace(/\bs\s*\/\s*n\b/g," sinnumero ")
+    .replace(/\bp\s*\.?\s*i\b\.?/g," poligono industrial ")
+    .replace(/\bpolg?\.?\s+ind\b\.?/g," poligono industrial ")
+    .replace(/\bpol\b\.?/g," poligono ")
+    .replace(/\bc\s*\/\s*\.?/g," calle ")
+    .replace(/\b(?:avda|avd|av)\b\.?/g," avenida ")
+    .replace(/\b(?:ctra|crta)\b\.?/g," carretera ")
+    .replace(/\bparc\b\.?/g," parcela ")
+    .replace(/\bn\s*[º°*ª]/g," ")
+    .replace(/[^a-z0-9]+/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function compararDireccion(a,b) {
+  if (!limpio(b)) {
+    return {
+      estado:"SIN DIRECCIÓN MAESTRO",
+      nivel:0,
+      puntos:null
+    };
+  }
+
+  if (!limpio(a)) {
+    return {
+      estado:"SIN DIRECCIÓN PDF",
+      nivel:0,
+      puntos:null
+    };
+  }
+
+  a = normalizarDireccion(a);
+  b = normalizarDireccion(b);
+
+  if (!a || !b) {
+    return {
+      estado:"REVISAR DIRECCIÓN",
+      nivel:-1,
+      puntos:0
+    };
+  }
+
+  const palabras = s => new Set(
+    s.split(" ").filter(x =>
+      !["de","del","la","el","los","las","en","y"].includes(x)
+    )
+  );
+
+  const aa = palabras(a);
+  const bb = palabras(b);
+
+  const inter = [...aa].filter(
+    x => bb.has(x)
+  ).length;
+
+  const tokens = aa.size+bb.size
+    ? 2*inter/(aa.size+bb.size)
+    : 0;
+
+  const puntos = Math.max(
+    similitud(a,b),
+    tokens
+  );
+
+  const na = a.match(/\b\d+\b/g) || [];
+  const nb = b.match(/\b\d+\b/g) || [];
+
+  const conflictoNumerico =
+    na.length &&
+    nb.length &&
+    (
+      na[na.length-1]!==nb[nb.length-1] ||
+      !na.some(n=>nb.includes(n))
+    );
+
+  if (conflictoNumerico) {
+    return {
+      estado:"REVISAR NUMERACIÓN",
+      nivel:-1,
+      puntos
+    };
+  }
+
+  if (a===b) {
+    return {
+      estado:"EXACTA",
+      nivel:2,
+      puntos:1
+    };
+  }
+
+  if (
+    puntos>=.88 &&
+    Math.min(a.length,b.length)>=12
+  ) {
+    return {
+      estado:"APROXIMADA",
+      nivel:1,
+      puntos
+    };
+  }
+
+  return {
+    estado:"REVISAR DIRECCIÓN",
+    nivel:-1,
+    puntos
+  };
+}
+
+/* =========================================
+   NUEVO MOTOR DE VINCULACIÓN
+
+   Compara:
+   1. Destinatario
+   2. Población
+   3. Dirección
+
+   Si no existe dirección en el maestro,
+   mantiene la comparación original.
+========================================= */
+
+function buscarCoincidenciaCompleta(r) {
+  const nombrePDF = normalizar(r.destinatario);
+
+  if (!nombrePDF || !r.localidad) {
+    return {
+      estado:"SIN COINCIDENCIA",
+      candidato:null
+    };
+  }
+
+  const candidatos = [];
+
+  maestro.forEach((m,indice) => {
+    const nombre = similitud(
+      nombrePDF,
+      normalizar(m.destinatario)
+    );
+
+    const poblacion = similitudPoblacion(
+      r.localidad,
+      m.poblacion
+    );
+
+    const dir = compararDireccion(
+      r.direccion,
+      m.direccion
+    );
+
+    const base =
+      nombre>=.8 && poblacion>=.8;
+
+    const rescate =
+      nombre>=.65 &&
+      poblacion>=.8 &&
+      dir.nivel===2;
+
+    if (!base && !rescate) return;
+
+    const puntosBase =
+      nombre*.7+poblacion*.3;
+
+    const ajusteDireccion = {
+      2:.12,
+      1:.07,
+      0:0,
+      "-1":-.12
+    };
+
+    const puntos =
+      puntosBase+ajusteDireccion[dir.nivel];
+
+    candidatos.push({
+      indice,
+      m,
+      nombre,
+      poblacion,
+      dir,
+      puntos,
+      puntosBase
+    });
+  });
+
+  candidatos.sort(
+    (a,b)=>b.puntos-a.puntos
+  );
+
+  const c = candidatos[0];
+
+  if (!c) {
+    return {
+      estado:"SIN COINCIDENCIA",
+      candidato:null
+    };
+  }
+
+  /*
+    Evitar seleccionar automáticamente
+    entre destinos demasiado parecidos
+    con códigos TIERS diferentes.
+  */
+
+  const rival = candidatos.find(x =>
+    x.indice!==c.indice &&
+    codigoTiers(x.m.tiers)!==codigoTiers(c.m.tiers) &&
+    c.puntos-x.puntos<.04
+  );
+
+  if (rival) {
+    return {
+      estado:"AMBIGUA",
+      candidato:c
+    };
+  }
+
+  const exactoContradictorio =
+    candidatos.some(x =>
+      x.indice!==c.indice &&
+      codigoTiers(x.m.tiers)!==codigoTiers(c.m.tiers) &&
+      x.nombre===1 &&
+      x.poblacion===1 &&
+      x.dir.nivel<0
+    );
+
+  if (
+    c.dir.nivel<0 ||
+    (exactoContradictorio && c.dir.nivel<1)
+  ) {
+    return {
+      estado:"REVISAR DIRECCIÓN",
+      candidato:c
+    };
+  }
+
+  if (!limpio(c.m.tiers)) {
+    return {
+      estado:"SIN TIERS",
+      candidato:c
+    };
+  }
+
+  const exacta =
+    c.nombre===1 &&
+    c.poblacion===1 &&
+    c.dir.nivel!==1;
+
+  return {
+    estado:exacta?"EXACTA":"APROXIMADA",
+    candidato:c,
+    asignar:true
+  };
+}
+
+function asignarMaestro(r,indice,manual=false) {
+  r.sugerencia = "";
+  r.direccionSugerida = "";
+
+  if (
+    indice===null ||
+    indice===undefined ||
+    indice===""
+  ) {
+    r.indiceMaestro = "";
+    r.destinatarioMaestro = "";
+    r.poblacionMaestro = "";
+    r.direccionMaestro = "";
+    r.tiers = "";
+    r.estadoDireccion = "SIN CONTRASTAR";
+    r.estadoVinculacion = "SIN COINCIDENCIA";
+    return;
+  }
+
+  const m = maestro[Number(indice)];
+
+  if (!m) return;
+
+  r.indiceMaestro = String(indice);
+  r.destinatarioMaestro = m.destinatario;
+  r.poblacionMaestro = m.poblacion;
+  r.direccionMaestro = m.direccion;
+  r.tiers = m.tiers;
+
+  r.estadoDireccion = compararDireccion(
+    r.direccion,
+    m.direccion
+  ).estado;
+
+  if (!limpio(m.tiers)) {
+    r.estadoVinculacion = "SIN TIERS";
+  } else {
+    r.estadoVinculacion = manual
+      ? "MANUAL"
+      : r.coincidenciaExacta
+        ? "EXACTA"
+        : "APROXIMADA";
+  }
+}
+
+function vincularRegistro(r) {
+  const decision = buscarCoincidenciaCompleta(r);
+  const c = decision.candidato;
+
+  r.coincidenciaExacta =
+    decision.estado==="EXACTA";
+
+  asignarMaestro(
+    r,
+    decision.asignar?c.indice:null
+  );
+
+  r.estadoVinculacion = decision.estado;
+
+  if (c && !decision.asignar) {
+    r.estadoDireccion = c.dir.estado;
+
+    r.sugerencia =
+      `${c.m.destinatario} — ${c.m.poblacion} `+
+      `(${c.m.tiers||"SIN TIERS"})`;
+
+    r.direccionSugerida =
+      c.m.direccion || "";
+  }
+}
+
+function vincular() {
+  registros.forEach(vincularRegistro);
+}
+
+/* =========================================
+   NORMALIZACIÓN DE CANTIDADES
+========================================= */
+
+function numeroEntero(s) {
+  s = String(s ?? "").replace(/\s/g,"");
+
+  if (!/^(?:\d{1,7}|\d{1,3}(?:\.\d{3})+)$/.test(s)) {
+    return "";
+  }
+
+  const n = Number(s.replace(/\./g,""));
+
+  return Number.isSafeInteger(n) && n>=0
+    ? String(n)
+    : "";
+}
+
+function numeroPeso(s) {
+  s = String(s ?? "").replace(/\s/g,"");
+
+  if (/^\d{1,3}(?:\.\d{3})+,\d{2}$/.test(s))
+    return s;
+
+  if (/^\d{1,7},\d{2}$/.test(s))
+    return s;
+
+  if (/^\d{1,7}\.\d{2}$/.test(s))
+    return s.replace(".",",");
+
+  if (/^\d{1,7}$/.test(s))
+    return s+",00";
+
+  return "";
+}
+
+function numeroPesoOCR(s) {
+  s = String(s ?? "")
+    .trim()
+    .replace(/[ \t]/g,"");
+
+  if (/^\d{1,7}\.\d{2}$/.test(s)) {
+    s = s.replace(".",",");
+  }
+
+  if (
+    !/^\d{1,7},\d{2}$/.test(s) &&
+    !/^\d{1,3}(?:\.\d{3})+,\d{2}$/.test(s)
+  ) {
+    return "";
+  }
+
+  const partes =
+    s.replace(/\./g,"").split(",");
+
+  const entero = String(Number(partes[0]))
+    .replace(/\B(?=(\d{3})+(?!\d))/g,".");
+
+  return entero+","+partes[1];
+}
+
+/* =========================================
+   EXTRACTOR DE PDF DIGITAL
+========================================= */
+
+function validarFila(numeros) {
+  if (numeros.length!==4) return null;
+
+  const cajas = numeroEntero(numeros[0]);
+  const unidades = numeroEntero(numeros[1]);
+  const netos = numeroPeso(numeros[2]);
+  const brutos = numeroPeso(numeros[3]);
+
+  if (!cajas || !unidades || !netos || !brutos) {
+    return null;
+  }
+
+  const a = Number(cajas);
+  const b = Number(unidades);
+
+  const c = Number(
+    netos.replace(/\./g,"").replace(",",".")
+  );
+
+  const d = Number(
+    brutos.replace(/\./g,"").replace(",",".")
+  );
+
+  if (a>b || c>d) return null;
+
+  return {
+    cajas,
+    kilosBrutos:brutos
+  };
+}
+
+async function obtenerPalabrasPDF(pagina) {
+  const contenido = await pagina.getTextContent();
+  const viewport = pagina.getViewport({scale:1});
+  const palabras = [];
+
+  for (const item of contenido.items) {
+    const cadena = String(item.str ?? "");
+
+    if (!cadena.trim()) continue;
+
+    const x = item.transform[4];
+
+    const alto = Math.max(
+      3,
+      Math.abs(item.height || item.transform[3] || 8)
+    );
+
+    const y =
+      viewport.height-item.transform[5]-alto;
+
+    const ancho = Number(item.width) ||
+      cadena.length*alto*.5;
+
+    for (const m of cadena.matchAll(/\S+/g)) {
+      palabras.push({
+        texto:m[0],
+        x:x+ancho*m.index/cadena.length,
+        y,
+        w:ancho*m[0].length/cadena.length,
+        h:alto
+      });
+    }
+  }
+
+  return palabras;
+}
+
+function esTotal(s) {
+  return /^t[o0]ta[l1i][:.,]?$/i.test(s);
+}
+
+function extraerFilaTotal(palabras) {
+  const etiquetas = palabras.filter(
+    p=>esTotal(p.texto)
+  );
+
+  for (const total of etiquetas.reverse()) {
+    const centroY = total.y+total.h/2;
+
+    const cifras = palabras.filter(p =>
+      p.x>total.x+total.w+18 &&
+      Math.abs(p.y+p.h/2-centroY)<
+        Math.max(7,total.h*.85) &&
+      /^\d[\d.,]*$/.test(p.texto)
+    ).sort((a,b)=>a.x-b.x);
+
+    if (cifras.length!==4) continue;
+
+    const valido = validarFila(
+      cifras.map(x=>x.texto)
+    );
+
+    if (valido) return valido;
+  }
+
+  return {
+    cajas:"",
+    kilosBrutos:""
+  };
+}
+
+function extraerPaletsColumna(palabras,altoPagina) {
+  const etiquetas = palabras.filter(p =>
+    /^palets?[:.]?$/i.test(p.texto) &&
+    p.y<altoPagina*.48
+  );
+
+  for (const etiqueta of etiquetas) {
+    const centro = etiqueta.x+etiqueta.w/2;
+
+    const cifras = palabras.filter(p =>
+      /^\d{1,3}$/.test(p.texto) &&
+      p.y>etiqueta.y+etiqueta.h*.5 &&
+      p.y<etiqueta.y+Math.max(45,etiqueta.h*5) &&
+      Math.abs(p.x+p.w/2-centro)<
+        Math.max(18,etiqueta.w*.9)
+    ).sort((a,b)=>a.y-b.y);
+
+    if (cifras.length) {
+      return numeroEntero(cifras[0].texto);
+    }
+  }
+
+  return "";
+}
+
+function agruparLineas(palabras) {
+  const ordenadas = [...palabras].sort(
+    (a,b)=>a.y-b.y || a.x-b.x
+  );
+
+  const lineas = [];
+
+  for (const p of ordenadas) {
+    let linea = lineas.find(l =>
+      Math.abs(l.y-p.y)<Math.max(3,p.h*.45)
+    );
+
+    if (!linea) {
+      linea = {
+        y:p.y,
+        palabras:[]
+      };
+
+      lineas.push(linea);
+    }
+
+    linea.palabras.push(p);
+  }
+
+  return lineas
+    .sort((a,b)=>a.y-b.y)
+    .map(l=>l.palabras
+      .sort((a,b)=>a.x-b.x)
+      .map(p=>p.texto)
+      .join(" "));
+}
+
+function extraerDestinatarioDigital(
+  palabras,ancho,alto
+) {
+  const zona = palabras.filter(p =>
+    p.x>ancho*.47 &&
+    p.y>alto*.08 &&
+    p.y<alto*.34
+  );
+
+  return agruparLineas(zona).join("\n");
+}
+
+function extraerCabeceraDigital(palabras,alto) {
+  return agruparLineas(
+    palabras.filter(p =>
+      p.y>alto*.15 && p.y<alto*.43
+    )
+  ).join("\n");
+}
+
+async function procesarDigital(pagina,palabras) {
+  const viewport = pagina.getViewport({scale:1});
+
+  const cabecera = extraerCabeceraDigital(
+    palabras,viewport.height
+  );
+
+  return {
+    metodo:"TEXTO PDF",
+
+    numeroSalida:extraerSalida(
+      palabras.map(p=>p.texto).join(" ")
+    ),
+
+    destinatario:extraerDestinatario(
+      extraerDestinatarioDigital(
+        palabras,
+        viewport.width,
+        viewport.height
+      )
+    ),
+
+    ...extraerFilaTotal(palabras),
+
+    palets:extraerPaletsColumna(
+      palabras,
+      viewport.height
+    ),
+
+    fechaEntrega:extraerFecha(cabecera)
+  };
+}
+
+/* =========================================
+   EXTRACCIÓN DEL DESTINATARIO
+
+   Compatible con España y Portugal.
+========================================= */
+
+function extraerDestinatario(texto) {
+  const lineas = String(texto||"")
+    .split(/\r?\n/)
+    .map(s=>s.trim())
+    .filter(Boolean);
+
+  const inicio = lineas.findIndex(
+    s=>/destinatario/i.test(s)
+  );
+
+  const vacio = {
+    destinatario:"",
+    direccion:"",
+    codigoPostal:"",
+    localidad:""
+  };
+
+  if (inicio<0) return vacio;
+
+  const datos = [];
+
+  for (let i=inicio+1;i<lineas.length;i++) {
+    const s = lineas[i];
+
+    if (/^(tel|telefono|telf|fax|cif|nif)\b/i.test(s))
+      break;
+
+    if (/propietario/i.test(s))
+      break;
+
+    datos.push(s);
+  }
+
+  if (!datos.length) return vacio;
+
+  const cpIndex = datos.findIndex(s =>
+    /\b(?:\d{5}|\d{4}(?:[- ]\d{3})?)\b/.test(s)
+  );
+
+  let nombre = datos[0];
+  let direccion = "";
+  let codigoPostal = "";
+  let localidad = "";
+
+  if (cpIndex>=0) {
+    const lineaCP = datos[cpIndex];
+
+    const m = lineaCP.match(
+      /\b(\d{5}|\d{4}(?:[- ]\d{3})?)\b/
+    );
+
+    codigoPostal = m[1];
+
+    localidad =
+      lineaCP.replace(m[0],"").trim();
+
+    direccion =
+      datos.slice(1,cpIndex).join(" ");
+
+    const siguiente =
+      datos[cpIndex+1]||"";
+
+    if (
+      /\b(portugal|españa|espana|valencia|alicante|madrid|barcelona|navarra|gipuzkoa)\b/i.test(siguiente) &&
+      !/^(tel|fax|cif|nif)\b/i.test(siguiente)
+    ) {
+      localidad += " "+siguiente;
+    }
+
+  } else {
+    direccion = datos.slice(1).join(" ");
+  }
+
+  return {
+    destinatario:nombre.replace(
+      /^[^A-Za-zÁÉÍÓÚÜÑ]+/i,""
+    ),
+    direccion:direccion.trim(),
+    codigoPostal,
+    localidad:localidad.trim()
+  };
+}
+
+function extraerSalida(texto) {
+  const plano = String(texto||"")
+    .toUpperCase()
+    .replace(/\s+/g," ")
+    .replace(/S A L/g,"SAL");
+
+  const m = plano.match(
+    /SAL\s*[-:]?\s*(\d{6,})/
+  );
+
+  return m ? "SAL"+m[1] : "";
+}
+
+function extraerFecha(texto) {
+  const t = String(texto||"")
+    .replace(/\s+/g," ");
+
+  const m = t.match(
+    /FECHA\s*(?:DE\s*)?ENTREGA\s*[:\-]?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i
+  );
+
+  return m
+    ? m[1].replace(/[.-]/g,"/")
+    : "";
+}
+
+/* =========================================
+   MOTOR OCR
+========================================= */
+
+async function crearOCR() {
+  if (!workerOCR) {
+    $("tituloProgreso").textContent =
+      "Preparando motor OCR";
+
+    workerOCR = await Tesseract.createWorker(
+      "spa",
+      1,
+      {
+        logger:m=>{
+          if (
+            m.status &&
+            typeof m.progress==="number"
+          ) {
+            $("tituloProgreso").textContent =
+              `OCR · Página ${paginaActual} · ${
+                Math.round(m.progress*100)
+              }%`;
+          }
+        }
+      }
+    );
+  }
+}
+
+async function reconocerOCR(canvas,modo="6") {
+  await workerOCR.setParameters({
+    tessedit_pageseg_mode:modo,
+    tessedit_char_whitelist:""
+  });
+
+  const r = await workerOCR.recognize(canvas);
+
+  return String(r.data.text||"").trim();
+}
+
+async function reconocerConPosiciones(canvas,modo="6") {
+  await workerOCR.setParameters({
+    tessedit_pageseg_mode:modo,
+    tessedit_char_whitelist:""
+  });
+
+  const r = await workerOCR.recognize(
+    canvas,
+    {},
+    {text:true,tsv:true}
+  );
+
+  const palabras = String(r.data.tsv||"")
+    .split(/\r?\n/)
+    .slice(1)
+    .map(l=>l.split("\t"))
+    .filter(c=>
+      c.length>=12 &&
+      Number(c[0])===5 &&
+      Number(c[9])>0
+    )
+    .map(c=>({
+      texto:c.slice(11).join("\t").trim(),
+      x:Number(c[6]),
+      y:Number(c[7]),
+      w:Number(c[8]),
+      h:Number(c[9]),
+      confianza:Number(c[10])
+    }))
+    .filter(p=>p.texto);
+
+  return {
+    texto:String(r.data.text||"").trim(),
+    palabras
+  };
+}
+
+function recortar(canvas,x,y,w,h) {
+  const c = document.createElement("canvas");
+
+  c.width = Math.max(
+    1,Math.floor(canvas.width*w)
+  );
+
+  c.height = Math.max(
+    1,Math.floor(canvas.height*h)
+  );
+
+  c.getContext("2d").drawImage(
+    canvas,
+    Math.floor(canvas.width*x),
+    Math.floor(canvas.height*y),
+    c.width,
+    c.height,
+    0,0,
+    c.width,
+    c.height
+  );
+
+  return c;
+}
+
+async function renderizarPagina(pagina) {
+  const viewport = pagina.getViewport({scale:2.5});
+  const c = document.createElement("canvas");
+
+  c.width = Math.ceil(viewport.width);
+  c.height = Math.ceil(viewport.height);
+
+  await pagina.render({
+    viewport,
+    canvasContext:c.getContext("2d",{
+      willReadFrequently:true
+    })
+  }).promise;
+
+  return c;
+}
+
+/* =========================================
+   DETECCIÓN DE CUADRÍCULAS OCR
+
+   Motor estructural de la versión anterior.
+========================================= */
+
+function agruparIndicesOCR(indices,salto=2) {
+  const grupos = [];
+
+  for (const n of indices) {
+    const ultimo =
+      grupos[grupos.length-1];
+
+    if (
+      !ultimo ||
+      n-ultimo[ultimo.length-1]>salto
+    ) {
+      grupos.push([n]);
+    } else {
+      ultimo.push(n);
+    }
+  }
+
+  return grupos;
+}
+
+function obtenerMapaNegro(canvas) {
+  const W = canvas.width;
+  const H = canvas.height;
+
+  const ctx = canvas.getContext("2d",{
+    willReadFrequently:true
+  });
+
+  const imagen = ctx.getImageData(0,0,W,H);
+  const pixeles = imagen.data;
+  const negro = new Uint8Array(W*H);
+
+  for (let i=0;i<negro.length;i++) {
+    const k = i*4;
+
+    const gris =
+      pixeles[k]*.299 +
+      pixeles[k+1]*.587 +
+      pixeles[k+2]*.114;
+
+    negro[i] = gris<155 ? 1 : 0;
+  }
+
+  return negro;
+}
+
+function detectarCuadriculaOCR(negro,W,H) {
+  const v = new Uint8Array(W*H);
+  const h = new Uint8Array(W*H);
+
+  for (let y=0;y<H;y++) {
+    for (let x=0;x<W;x++) {
+      const k = y*W+x;
+
+      if (!negro[k]) continue;
+
+      for (let d=-2;d<=2;d++) {
+        if (x+d>=0 && x+d<W) {
+          v[k+d]=1;
+        }
+
+        if (y+d>=0 && y+d<H) {
+          h[k+d*W]=1;
+        }
+      }
+    }
+  }
+
+  const banda = Math.max(
+    16,Math.floor(H*.036)
+  );
+
+  const paso = Math.max(
+    5,Math.floor(H*.009)
+  );
+
+  const pistas = [];
+
+  for (
+    let y=Math.floor(H*.29);
+    y<Math.floor(H*.88)-banda;
+    y+=paso
+  ) {
+    const cuentas = new Uint16Array(W);
+
+    for (let j=y;j<y+banda;j++) {
+      const base = j*W;
+
+      for (
+        let x=Math.floor(W*.40);
+        x<Math.floor(W*.99);
+        x++
+      ) {
+        cuentas[x]+=v[base+x];
+      }
+    }
+
+    const indices = [];
+
+    for (
+      let x=Math.floor(W*.40)+1;
+      x<Math.floor(W*.99);
+      x++
+    ) {
+      if (cuentas[x]/banda>.76) {
+        indices.push(x);
+      }
+    }
+
+    const xs = agruparIndicesOCR(indices,5)
+      .map(g=>g[Math.floor(g.length/2)])
+      .slice(-6);
+
+    if (
+      xs.length!==6 ||
+      xs[5]<W*.84 ||
+      xs[0]>W*.75
+    ) {
+      continue;
+    }
+
+    const separacionIncorrecta =
+      xs.slice(1).some((x,i)=>
+        x-xs[i]<W*.025 ||
+        x-xs[i]>W*.17
+      );
+
+    if (separacionIncorrecta) continue;
+
+    let pista = pistas.find(t=>{
+      const u = t[t.length-1];
+
+      return (
+        y-u.y<paso*5 &&
+        xs.every((x,i)=>
+          Math.abs(x-u.xs[i])<W*.012
+        )
+      );
+    });
+
+    if (!pista) {
+      pista = [];
+      pistas.push(pista);
+    }
+
+    pista.push({y,xs});
+  }
+
+  if (!pistas.length) return null;
+
+  pistas.sort(
+    (a,b)=>b.length-a.length
+  );
+
+  const pista = pistas[0];
+
+  if (pista.length<3) return null;
+
+  const xs = Array.from(
+    {length:6},
+    (_,i)=>{
+      const vals = pista
+        .map(t=>t.xs[i])
+        .sort((a,b)=>a-b);
+
+      const m = Math.floor(vals.length/2);
+
+      return Math.round(
+        vals.length%2
+          ? vals[m]
+          : (vals[m-1]+vals[m])/2
+      );
+    }
+  );
+
+  const a0 = Math.max(
+    0,pista[0].y-banda
+  );
+
+  const a1 = Math.min(
+    H-1,
+    pista[pista.length-1].y+2*banda
+  );
+
+  const scores = new Float32Array(H);
+  const filas = [];
+
+  for (let y=a0;y<=a1;y++) {
+    let n=0;
+
+    for (let x=xs[0];x<xs[5];x++) {
+      n+=h[y*W+x];
+    }
+
+    scores[y] = n/(xs[5]-xs[0]);
+
+    if (scores[y]>.55) {
+      filas.push(y);
+    }
+  }
+
+  const lineas = agruparIndicesOCR(filas,4)
+    .map(g=>g.reduce(
+      (a,b)=>scores[b]>scores[a]?b:a
+    ));
+
+  const soportadas = lineas.filter(y=>{
+    const desde = Math.max(
+      0,y-Math.floor(H*.014)
+    );
+
+    const hasta = y-3;
+
+    if (hasta<=desde) return false;
+
+    let buenas=0;
+
+    for (const x of xs.slice(1,5)) {
+      let n=0;
+
+      for (let j=desde;j<hasta;j++) {
+        n+=v[j*W+x];
+      }
+
+      if (n/(hasta-desde)>.48) {
+        buenas++;
+      }
+    }
+
+    return buenas>=3;
+  });
+
+  if (soportadas.length<2) return null;
+
+  const top = soportadas[
+    soportadas.length-2
+  ];
+
+  const bottom = soportadas[
+    soportadas.length-1
+  ];
+
+  const alto = bottom-top;
+
+  if (alto<H*.009 || alto>H*.065) {
+    return null;
+  }
+
+  return {
+    xs,
+    top,
+    bottom
+  };
+}
+
+/* =========================================
+   PREPARACIÓN DE CELDAS OCR
+========================================= */
+
+function prepararCeldaOCR(
+  canvas,
+  izquierda,
+  derecha,
+  arriba,
+  abajo,
+  binario=false,
+  limpiarLineas=true,
+  aplicarMargenX=true
+) {
+  const altoFila = abajo-arriba;
+
+  const margenY = Math.max(
+    3,Math.round(altoFila*.15)
+  );
+
+  const margenX = aplicarMargenX
+    ? Math.max(2,Math.round(altoFila*.06))
+    : 0;
+
+  const x = Math.max(
+    0,Math.round(izquierda+margenX)
+  );
+
+  const y = Math.max(
+    0,Math.round(arriba+margenY)
+  );
+
+  const limiteX = Math.min(
+    canvas.width,
+    Math.round(derecha-margenX)
+  );
+
+  const limiteY = Math.min(
+    canvas.height,
+    Math.round(abajo-margenY)
+  );
+
+  const w = limiteX-x;
+  const h = limiteY-y;
+
+  if (w<8 || h<8) return null;
+
+  const recorte = document.createElement("canvas");
+
+  recorte.width=w;
+  recorte.height=h;
+
+  const ctx = recorte.getContext("2d",{
+    willReadFrequently:true
+  });
+
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.drawImage(
+    canvas,
+    x,y,w,h,
+    0,0,w,h
+  );
+
+  const imagen = ctx.getImageData(0,0,w,h);
+  const datos = imagen.data;
+
+  const gris = new Uint8Array(w*h);
+
+  const negrasFila = new Uint32Array(h);
+  const negrasColumna = new Uint32Array(w);
+
+  for (let j=0;j<h;j++) {
+    for (let i=0;i<w;i++) {
+      const p=j*w+i;
+      const k=p*4;
+
+      const g = Math.round(
+        datos[k]*.299+
+        datos[k+1]*.587+
+        datos[k+2]*.114
+      );
+
+      gris[p]=g;
+
+      if (g<155) {
+        negrasFila[j]++;
+        negrasColumna[i]++;
+      }
+    }
+  }
+
+  for (let j=0;j<h;j++) {
+    for (let i=0;i<w;i++) {
+      const p=j*w+i;
+      const k=p*4;
+
+      let g=gris[p];
+
+      if (
+        limpiarLineas &&
+        (
+          negrasFila[j]/w>.90 ||
+          negrasColumna[i]/h>.93
+        )
+      ) {
+        g=255;
+      }
+
+      if (binario) {
+        g=g<165 ? 0 : 255;
+      }
+
+      datos[k]=g;
+      datos[k+1]=g;
+      datos[k+2]=g;
+      datos[k+3]=255;
+    }
+  }
+
+  ctx.putImageData(imagen,0,0);
+
+  const salida =
+    document.createElement("canvas");
+
+  const escala=3;
+  const borde=20;
+
+  salida.width=w*escala+borde*2;
+  salida.height=h*escala+borde*2;
+
+  const salidaCtx=salida.getContext("2d");
+
+  salidaCtx.fillStyle="#ffffff";
+
+  salidaCtx.fillRect(
+    0,0,salida.width,salida.height
+  );
+
+  salidaCtx.imageSmoothingEnabled=true;
+  salidaCtx.imageSmoothingQuality="high";
+
+  salidaCtx.drawImage(
+    recorte,
+    borde,
+    borde,
+    w*escala,
+    h*escala
+  );
+
+  return salida;
+}
+
+/* =========================================
+   COMPROBAR FILA TOTAL
+========================================= */
+
+async function comprobarFilaTotalOCR(
+  canvas,cuadricula
+) {
+  const W=canvas.width;
+
+  const recorte=prepararCeldaOCR(
+    canvas,
+    Math.floor(W*.047),
+    Math.floor(W*.18),
+    cuadricula.top,
+    cuadricula.bottom,
+    false,
+    false,
+    false
+  );
+
+  if (!recorte) return false;
+
+  await workerOCR.setParameters({
+    tessedit_pageseg_mode:"7",
+    tessedit_char_whitelist:""
+  });
+
+  const resultado =
+    await workerOCR.recognize(recorte);
+
+  function etiquetaValida(texto) {
+    const t=normalizar(texto)
+      .replace(/[^a-z0-9]/g,"");
+
+    return /(?:tr?|f|h|m)?[o0a]ta[l1i]/.test(t);
+  }
+
+  if (etiquetaValida(resultado.data.text)) {
+    return true;
+  }
+
+  await workerOCR.setParameters({
+    tessedit_pageseg_mode:"6",
+    tessedit_char_whitelist:""
+  });
+
+  const alternativa =
+    await workerOCR.recognize(recorte);
+
+  return etiquetaValida(
+    alternativa.data.text
+  );
+}
+
+/* =========================================
+   OCR NUMÉRICO INDEPENDIENTE
+========================================= */
+
+async function leerCeldaNumericaOCR(
+  canvas,
+  izquierda,
+  derecha,
+  arriba,
+  abajo,
+  esPeso=false
+) {
+  const lecturas=[];
+
+  const intentos=[
+    {binario:false,modo:"7"},
+    {binario:true,modo:"7"},
+    {binario:false,modo:"6"}
+  ];
+
+  try {
+    for (const intento of intentos) {
+      const recorte=prepararCeldaOCR(
+        canvas,
+        izquierda,
+        derecha,
+        arriba,
+        abajo,
+        intento.binario,
+        true,
+        true
+      );
+
+      if (!recorte) continue;
+
+      await workerOCR.setParameters({
+        tessedit_pageseg_mode:intento.modo,
+        tessedit_char_whitelist:"0123456789.,"
+      });
+
+      const resultado =
+        await workerOCR.recognize(recorte);
+
+      const texto=String(
+        resultado.data.text||""
+      ).trim();
+
+      if (
+        texto.split(/\r?\n/)
+          .filter(l=>l.trim()).length!==1
+      ) {
+        continue;
+      }
+
+      const valor=esPeso
+        ? numeroPesoOCR(texto)
+        : numeroEntero(texto);
+
+      if (!valor) continue;
+
+      lecturas.push(valor);
+
+      const coincidencias=lecturas.filter(
+        v=>v===valor
+      ).length;
+
+      if (coincidencias>=2) {
+        return valor;
+      }
+    }
+
+    return "";
+
+  } finally {
+    await workerOCR.setParameters({
+      tessedit_char_whitelist:""
+    });
+  }
+}
+
+/* =========================================
+   EXTRACCIÓN DE CAJAS Y KILOS OCR
+========================================= */
+
+async function extraerTotalesEscaneados(canvas) {
+  const vacio={
+    cajas:"",
+    kilosBrutos:"",
+    cuadricula:null
+  };
+
+  try {
+    const negro=obtenerMapaNegro(canvas);
+
+    const cuadricula=detectarCuadriculaOCR(
+      negro,
+      canvas.width,
+      canvas.height
+    );
+
+    if (!cuadricula) {
+      console.warn(
+        `Página ${paginaActual}: cuadrícula no detectada`
+      );
+
+      return vacio;
+    }
+
+    const esFilaTotal =
+      await comprobarFilaTotalOCR(
+        canvas,
+        cuadricula
+      );
+
+    if (!esFilaTotal) {
+      console.warn(
+        `Página ${paginaActual}: fila Total no confirmada`
+      );
+
+      return {
+        ...vacio,
+        cuadricula
+      };
+    }
+
+    const {xs,top,bottom}=cuadricula;
+
+    /*
+      xs[0] - xs[1] = CAJAS
+      xs[1] - xs[2] = UNIDADES
+      xs[2] - xs[3] = KG NETOS
+      xs[3] - xs[4] = KG BRUTOS
+      xs[4] - xs[5] = CADUCIDAD
+    */
+
+    $("tituloProgreso").textContent =
+      `Página ${paginaActual}: leyendo cajas`;
+
+    const cajas =
+      await leerCeldaNumericaOCR(
+        canvas,
+        xs[0],
+        xs[1],
+        top,
+        bottom,
+        false
+      );
+
+    $("tituloProgreso").textContent =
+      `Página ${paginaActual}: leyendo kilos brutos`;
+
+    const kilosBrutos =
+      await leerCeldaNumericaOCR(
+        canvas,
+        xs[3],
+        xs[4],
+        top,
+        bottom,
+        true
+      );
+
+    console.log(
+      `Página ${paginaActual} - Cajas: ${cajas||"REVISAR"} - Kg: ${kilosBrutos||"REVISAR"}`
+    );
+
+    return {
+      cajas,
+      kilosBrutos,
+      cuadricula
+    };
+
+  } catch (error) {
+    console.warn(
+      "Error al extraer cantidades de la página "+
+      paginaActual,
+      error
+    );
+
+    return vacio;
+  }
+}
+
+/* =========================================
+   EXTRACTOR DE PALETS
+========================================= */
+
+function extraerCantidadPalets(texto) {
+  const t=String(texto||"")
+    .replace(/\s+/g," ");
+
+  const coincidencias=[
+    ...t.matchAll(
+      /(?:^|[^\d])(\d{1,3})\s*pal[eé]ts?\b/gi
+    )
+  ];
+
+  const valores=[
+    ...new Set(
+      coincidencias.map(
+        m=>numeroEntero(m[1])
+      )
+    )
+  ].filter(Boolean);
+
+  return valores.length===1
+    ? valores[0]
+    : "";
+}
+
+function buscarPaletsEspecificosOCR(
+  palabras,ancho
+) {
+  const etiquetas=palabras.filter(
+    p=>/^palets?[:.]?$/i.test(p.texto)
+  );
+
+  const orden=palabras.filter(
+    p=>/^(orden|carga)[:.]?$/i.test(p.texto)
+  );
+
+  for (const etiqueta of etiquetas) {
+    const esCabecera=orden.some(p=>
+      p.x<etiqueta.x &&
+      Math.abs(
+        p.y+p.h/2-
+        etiqueta.y-etiqueta.h/2
+      )<Math.max(p.h,etiqueta.h)*.9
+    );
+
+    if (!esCabecera) continue;
+
+    const centro =
+      etiqueta.x+etiqueta.w/2;
+
+    const valores=palabras.filter(p=>
+      /^\d{1,3}$/.test(p.texto) &&
+      p.y>etiqueta.y+etiqueta.h*.6 &&
+      p.y<etiqueta.y+etiqueta.h*5 &&
+      Math.abs(
+        p.x+p.w/2-centro
+      )<Math.max(ancho*.025,etiqueta.w)
+    ).sort((a,b)=>a.y-b.y);
+
+    return {
+      encontrada:true,
+      valor:valores.length
+        ? numeroEntero(valores[0].texto)
+        : ""
+    };
+  }
+
+  return {
+    encontrada:false,
+    valor:""
+  };
+}
+
+async function extraerPaletsEscaneados(
+  canvas,
+  cabecera,
+  cuadricula,
+  anchoCabecera
+) {
+  const especifico =
+    buscarPaletsEspecificosOCR(
+      cabecera.palabras,
+      anchoCabecera
+    );
+
+  if (especifico.encontrada) {
+    return especifico.valor;
+  }
+
+  const texto=cabecera.texto;
+
+  if (/pedido\s+cliente/i.test(texto)) {
+    return "";
+  }
+
+  if (/reserva\s+(?:en\s+)?c[aá]mara/i.test(texto)) {
+    return "";
+  }
+
+  const deCabecera =
+    extraerCantidadPalets(texto);
+
+  if (deCabecera!=="") {
+    return deCabecera;
+  }
+
+  if (cuadricula) {
+    const y=Math.min(
+      .95,
+      cuadricula.bottom/canvas.height
+    );
+
+    const alto=Math.min(.13,1-y);
+
+    if (alto>.015) {
+      const zona=recortar(
+        canvas,.035,y,.93,alto
+      );
+
+      const observaciones =
+        await reconocerOCR(zona,"6");
+
+      const comentarios=observaciones
+        .split(/\r?\n/)
+        .filter(l=>
+          /comentarios?\s+de\s+carga|orden\s+de\s+carga/i.test(l)
+        )
+        .join(" ");
+
+      const valor =
+        extraerCantidadPalets(comentarios);
+
+      if (valor!=="") return valor;
+    }
+  }
+
+  return "";
+}
+
+/* =========================================
+   PROCESAR PDF ESCANEADO
+========================================= */
+
+async function procesarEscaneado(pagina) {
+  await crearOCR();
+
+  const canvas =
+    await renderizarPagina(pagina);
+
+  const zonaCabecera=recortar(
+    canvas,.035,.235,.94,.17
+  );
+
+  const cabecera =
+    await reconocerConPosiciones(
+      zonaCabecera,"6"
+    );
+
+  const numeroSalida =
+    extraerSalida(cabecera.texto);
+
+  const totales =
+    await extraerTotalesEscaneados(canvas);
+
+  if (!numeroSalida) {
+    return {
+      metodo:"OCR ESTRUCTURAL",
+      numeroSalida:"",
+      destinatario:{
+        destinatario:"",
+        direccion:"",
+        codigoPostal:"",
+        localidad:""
+      },
+      cajas:totales.cajas,
+      kilosBrutos:totales.kilosBrutos,
+      palets:"",
+      fechaEntrega:"",
+      tieneTabla:Boolean(totales.cuadricula)
+    };
+  }
+
+  const zonaDestino=recortar(
+    canvas,.54,.135,.445,.17
+  );
+
+  const textoDestino =
+    await reconocerOCR(zonaDestino,"6");
+
+  const palets =
+    await extraerPaletsEscaneados(
+      canvas,
+      cabecera,
+      totales.cuadricula,
+      zonaCabecera.width
+    );
+
+  console.log(
+    `Página ${paginaActual} · ${numeroSalida} · Palets: ${palets||"REVISAR"}`
+  );
+
+  return {
+    metodo:"OCR ESTRUCTURAL",
+    numeroSalida,
+    destinatario:extraerDestinatario(
+      textoDestino
+    ),
+    cajas:totales.cajas,
+    kilosBrutos:totales.kilosBrutos,
+    palets,
+    fechaEntrega:extraerFecha(cabecera.texto),
+    tieneTabla:Boolean(totales.cuadricula)
+  };
+}
+
+/* =========================================
+   PROCESAMIENTO GENERAL
+========================================= */
+
+async function procesar() {
+  if (
+    !pdfSeleccionado ||
+    !maestro.length ||
+    procesando ||
+    modoTiers
+  ) return;
+
+  procesando=true;
+
+  limpiarResultados();
+  actualizarBotones();
+
+  let pdf=null;
+
+  const incidencias=[];
+
+  try {
+    progreso(0,"Abriendo PDF...");
+
+    $("tituloProgreso").textContent =
+      "Procesando albaranes";
+
+    const datos=new Uint8Array(
+      await pdfSeleccionado.arrayBuffer()
+    );
+
+    pdf=await pdfjsLib.getDocument({
+      data:datos
+    }).promise;
+
+    for (let n=1;n<=pdf.numPages;n++) {
+      paginaActual=n;
+
+      progreso(
+        (n-1)/pdf.numPages*100,
+        `Página ${n} de ${pdf.numPages}`
+      );
+
+      const pagina=await pdf.getPage(n);
+
+      const palabras =
+        await obtenerPalabrasPDF(pagina);
+
+      const tieneTexto=palabras.length>45 &&
+        palabras.some(
+          p=>/sal\d{6,}/i.test(p.texto)
+        );
+
+      let datosPagina;
+
+      if (tieneTexto) {
+        $("tituloProgreso").textContent =
+          `Página ${n}: lectura directa del PDF`;
+
+        datosPagina =
+          await procesarDigital(
+            pagina,
+            palabras
+          );
+
+      } else {
+        const texto=palabras
+          .map(p=>p.texto)
+          .join(" ");
+
+        const soloFirmas =
+          palabras.length>15 &&
+          /firma\s+(?:transportista|destinatario)/i.test(texto) &&
+          !/\btotal\b/i.test(texto) &&
+          !/\bcajas\b/i.test(texto) &&
+          !/sal\s*\d{6,}/i.test(texto);
+
+        if (soloFirmas) {
+          pagina.cleanup();
+
+          progreso(
+            n/pdf.numPages*100,
+            `Página ${n}/${pdf.numPages} · ${registros.length} albaranes`
+          );
+
+          continue;
+        }
+
+        datosPagina =
+          await procesarEscaneado(pagina);
+      }
+
+      if (datosPagina.numeroSalida) {
+        const d=datosPagina.destinatario;
+
+        const nuevo={
+          destinatario:d.destinatario,
+          direccion:d.direccion,
+          codigoPostal:d.codigoPostal,
+          localidad:d.localidad,
+          cajas:datosPagina.cajas,
+          kilosBrutos:datosPagina.kilosBrutos,
+          palets:datosPagina.palets,
+          numeroSalida:datosPagina.numeroSalida,
+          fechaEntrega:datosPagina.fechaEntrega,
+          pagina:n,
+          metodo:datosPagina.metodo
+        };
+
+        const existente=registros.find(
+          r=>r.numeroSalida===nuevo.numeroSalida
+        );
+
+        if (existente) {
+          for (const campo of [
+            "cajas",
+            "kilosBrutos",
+            "palets"
+          ]) {
+            if (
+              existente[campo]==="" &&
+              nuevo[campo]!==""
+            ) {
+              existente[campo]=nuevo[campo];
+
+            } else if (
+              existente[campo]!=="" &&
+              nuevo[campo]!=="" &&
+              existente[campo]!==nuevo[campo]
+            ) {
+              incidencias.push(
+                `Página ${n}: cantidades diferentes para ${nuevo.numeroSalida}`
+              );
+            }
+          }
+
+        } else {
+          registros.push(nuevo);
+        }
+
+      } else if (
+        datosPagina.tieneTabla ||
+        datosPagina.cajas ||
+        datosPagina.kilosBrutos
+      ) {
+        incidencias.push(
+          `Página ${n}: tabla detectada sin número SAL`
+        );
+
+        console.warn(
+          `Página ${n}: revisar identificación del albarán`
+        );
+      }
+
+      pagina.cleanup();
+
+      progreso(
+        n/pdf.numPages*100,
+        `Página ${n}/${pdf.numPages} · ${registros.length} albaranes`
+      );
+    }
+
+    if (!registros.length) {
+      throw new Error(
+        "No se detectaron números de salida SAL."
+      );
+    }
+
+    vincular();
+    mostrarTabla();
+
+    $("tituloProgreso").textContent =
+      "Proceso finalizado";
+
+    const cantidades=registros.filter(
+      r=>r.cajas!=="" &&
+         r.kilosBrutos!==""
+    ).length;
+
+    const sinTiers=registros.filter(
+      r=>!limpio(r.tiers)
+    ).length;
+
+    let resumen =
+      `${registros.length} albaranes detectados. `+
+      `${cantidades} con cajas y kilos reconocidos. `+
+      `${sinTiers} pendientes de TIERS.`;
+
+    if (incidencias.length) {
+      resumen+=" Incidencias: "+
+        incidencias.join(" | ");
+    }
+
+    mensaje(resumen,"info");
+
+  } catch (e) {
+    console.error(e);
+
+    mensaje(
+      "Error: "+e.message,
+      "error"
+    );
+
+  } finally {
+    if (workerOCR) {
+      try {
+        await workerOCR.terminate();
+      } catch(e) {
+        console.warn(e);
+      }
+
+      workerOCR=null;
+    }
+
+    if (pdf) {
+      try {
+        await pdf.destroy();
+      } catch(e) {}
+    }
+
+    procesando=false;
+    actualizarBotones();
+  }
+}
+
+/* =========================================
+   ESTADOS DE LA TABLA
+========================================= */
+
+function completo(r) {
+  return Boolean(
+    r.destinatario &&
+    r.direccion &&
+    r.codigoPostal &&
+    r.localidad &&
+    numeroEntero(r.cajas)!=="" &&
+    numeroPesoOCR(r.kilosBrutos)!=="" &&
+    numeroEntero(r.palets)!=="" &&
+    r.numeroSalida
+  );
+}
+
+function claseEstado(estado) {
+  if (estado==="EXACTA")
+    return "exacta";
+
+  if (
+    estado==="APROXIMADA" ||
+    estado==="AMBIGUA" ||
+    estado==="REVISAR DIRECCIÓN" ||
+    estado==="REVISAR NUMERACIÓN"
+  ) {
+    return "aproximada";
+  }
+
+  if (estado==="MANUAL")
+    return "manual";
+
+  if (
+    estado==="SIN DIRECCIÓN MAESTRO" ||
+    estado==="SIN DIRECCIÓN PDF" ||
+    estado==="SIN CONTRASTAR"
+  ) {
+    return "neutral";
+  }
+
+  return "sin-coincidencia";
+}
+
+/* =========================================
+   TABLA DE RESULTADOS COMPLETA
+========================================= */
+
+function mostrarTabla() {
+  let html=`
+    <div class="tabla-contenedor">
+    <table>
+    <thead>
+      <tr>
+        <th>Destinatario extraído</th>
+        <th>Dirección extraída</th>
+        <th>Código postal</th>
+        <th>Localidad extraída</th>
+        <th>Total cajas</th>
+        <th>Kilos brutos</th>
+        <th>Palets</th>
+        <th>Nº albarán</th>
+        <th>Fecha entrega</th>
+        <th>Destinatario maestro</th>
+        <th>Población maestro</th>
+        <th>Dirección maestro / sugerida</th>
+        <th>Contraste dirección</th>
+        <th>TIERS</th>
+        <th>Estado vinculación</th>
+        <th>Página</th>
+        <th>Estado datos</th>
+      </tr>
+    </thead>
+    <tbody>
+  `;
+
+  registros.forEach((r,i)=>{
+    const campo=(nombre,ancho="")=>{
+      const numerico=[
+        "cajas",
+        "kilosBrutos",
+        "palets"
+      ].includes(nombre);
+
+      const valido=nombre==="kilosBrutos"
+        ? numeroPesoOCR(r[nombre])!==""
+        : numeroEntero(r[nombre])!=="";
+
+      const pendiente=numerico && !valido;
+
+      const clase=ancho+
+        (pendiente?" pendiente":"");
+
+      return `
+        <input
+          class="${clase}"
+          data-index="${i}"
+          data-campo="${nombre}"
+          value="${escapar(r[nombre])}"
+          placeholder="${pendiente?"Revisar":""}"
+        >
+      `;
+    };
+
+    const opciones=[
+      `<option value="">-- Sin asignar --</option>`,
+
+      ...maestro.map((m,j)=>
+        `<option
+          value="${j}"
+          ${String(j)===String(r.indiceMaestro)?"selected":""}
+        >
+          ${escapar(m.destinatario)} —
+          ${escapar(m.poblacion)} —
+          ${escapar(m.direccion||"Sin dirección")}
+          (${escapar(m.tiers||"SIN TIERS")})
+        </option>`
+      )
+    ].join("");
+
+    const direccionMostrar =
+      r.direccionMaestro ||
+      r.direccionSugerida ||
+      "—";
+
+    const estadoDir =
+      r.estadoDireccion ||
+      "SIN CONTRASTAR";
+
+    html+=`
+      <tr class="${completo(r)?"completo":"revisar"}">
+
+        <td>${campo("destinatario","ancho")}</td>
+        <td>${campo("direccion","ancho")}</td>
+        <td>${campo("codigoPostal")}</td>
+        <td>${campo("localidad","ancho")}</td>
+
+        <td>${campo("cajas")}</td>
+        <td>${campo("kilosBrutos")}</td>
+        <td>${campo("palets")}</td>
+
+        <td>${campo("numeroSalida")}</td>
+        <td>${campo("fechaEntrega")}</td>
+
+        <td>
+          <select data-select="${i}">
+            ${opciones}
+          </select>
+        </td>
+
+        <td>
+          ${escapar(r.poblacionMaestro||"—")}
+        </td>
+
+        <td style="min-width:220px">
+          ${escapar(direccionMostrar)}
+        </td>
+
+        <td>
+          <span class="estado ${claseEstado(estadoDir)}">
+            ${escapar(estadoDir)}
+          </span>
+
+          ${r.sugerencia
+            ? `<div style="font-size:11px;margin-top:5px">
+                Sugerencia: ${escapar(r.sugerencia)}
+               </div>`
+            : ""}
+        </td>
+
+        <td>
+          <strong>${escapar(r.tiers||"—")}</strong>
+        </td>
+
+        <td>
+          <span class="estado ${claseEstado(r.estadoVinculacion)}">
+            ${escapar(r.estadoVinculacion)}
+          </span>
+        </td>
+
+        <td>${r.pagina}</td>
+        <td>${completo(r)?"Completo":"Revisar"}</td>
+
+      </tr>
+    `;
+  });
+
+  html+="</tbody></table></div>";
+
+  $("resultados").innerHTML=html;
+
+  $("resultados").querySelectorAll(
+    "input[data-index]"
+  ).forEach(input=>{
+    input.addEventListener("input",e=>{
+      const i=Number(
+        e.target.dataset.index
+      );
+
+      const campo=e.target.dataset.campo;
+
+      registros[i][campo]=e.target.value;
+
+      if (
+        ["cajas","kilosBrutos","palets"].includes(campo)
+      ) {
+        const valido=campo==="kilosBrutos"
+          ? numeroPesoOCR(e.target.value)!==""
+          : numeroEntero(e.target.value)!=="";
+
+        e.target.classList.toggle(
+          "pendiente",
+          !valido
+        );
+      }
+
+      const fila=e.target.closest("tr");
+      const ok=completo(registros[i]);
+
+      fila.classList.toggle(
+        "completo",ok
+      );
+
+      fila.classList.toggle(
+        "revisar",!ok
+      );
+
+      fila.lastElementChild.textContent=
+        ok?"Completo":"Revisar";
+
+      actualizarResumen();
+    });
+
+    /*
+      Si se corrige un destinatario,
+      una dirección o una localidad,
+      se recalcula la vinculación.
+    */
+
+    if (
+      ["destinatario","localidad","direccion"]
+        .includes(input.dataset.campo)
+    ) {
+      input.addEventListener("change",()=>{
+        const i=Number(input.dataset.index);
+        const r=registros[i];
+
+        if (
+          r.estadoVinculacion==="MANUAL" &&
+          r.indiceMaestro!==""
+        ) {
+          asignarMaestro(
+            r,
+            r.indiceMaestro,
+            true
+          );
+        } else {
+          vincularRegistro(r);
+        }
+
+        mostrarTabla();
+      });
+    }
+  });
+
+  $("resultados").querySelectorAll(
+    "select[data-select]"
+  ).forEach(select=>{
+    select.addEventListener("change",e=>{
+      const i=Number(
+        e.target.dataset.select
+      );
+
+      asignarMaestro(
+        registros[i],
+        e.target.value,
+        true
+      );
+
+      mostrarTabla();
+    });
+  });
+
+  $("resumen").style.display="flex";
+  $("leyenda").style.display="flex";
+
+  actualizarResumen();
+}
+
+function actualizarResumen() {
+  const contar=estado=>registros.filter(
+    r=>r.estadoVinculacion===estado
+  ).length;
+
+  const completos =
+    registros.filter(completo).length;
+
+  const cantidades =
+    registros.filter(r=>
+      numeroEntero(r.cajas)!=="" &&
+      numeroPesoOCR(r.kilosBrutos)!==""
+    ).length;
+
+  $("nAlbaranes").textContent =
+    registros.length;
+
+  $("nCompletos").textContent =
+    completos;
+
+  $("nRevisar").textContent =
+    registros.length-completos;
+
+  $("nCantidades").textContent =
+    cantidades;
+
+  $("nExactas").textContent =
+    contar("EXACTA");
+
+  $("nAproximadas").textContent =
+    contar("APROXIMADA");
+
+  $("nSinCoincidencia").textContent =
+    registros.filter(
+      r=>!limpio(r.tiers)
+    ).length;
+
+  $("nDirecciones").textContent =
+    obtenerPropuestasDirecciones().length;
+
+  actualizarBotones();
+}
+
+/* =========================================
+   EXPORTAR EXCEL DE ALBARANES
+========================================= */
+
+function exportarExcel() {
+  if (
+    !registros.length ||
+    procesando ||
+    modoTiers
+  ) return;
+
+  const filas=registros.map(r=>({
+    "Destinatario":r.destinatario,
+    "Dirección":r.direccion,
+    "Código postal":r.codigoPostal,
+    "Localidad":r.localidad,
+    "Total cajas":r.cajas,
+    "Kilos brutos":r.kilosBrutos,
+    "Total palets":r.palets,
+    "Nº albarán":r.numeroSalida,
+    "Fecha de entrega":r.fechaEntrega,
+    "Destinatario maestro":r.destinatarioMaestro,
+    "Población maestro":r.poblacionMaestro,
+    "Dirección maestro":r.direccionMaestro,
+    "Contraste dirección":r.estadoDireccion,
+    "TIERS":r.tiers,
+    "Estado vinculación":r.estadoVinculacion,
+    "Método de lectura":r.metodo,
+    "Sugerencia no asignada":r.sugerencia,
+    "Dirección sugerida":r.direccionSugerida
+  }));
+
+  const hoja=XLSX.utils.json_to_sheet(filas);
+
+  hoja["!cols"]=[
+    35,45,14,35,15,18,14,22,18,
+    35,25,45,28,16,24,22,50,45
+  ].map(wch=>({wch}));
+
+  hoja["!autofilter"]={
+    ref:`A1:R${filas.length+1}`
+  };
+
+  const libro=XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+    libro,
+    hoja,
+    "Inlet Completo"
+  );
+
+  XLSX.writeFile(
+    libro,
+    `INLET_ALBARANES_COMPLETO_${fechaArchivo()}.xlsx`
+  );
+}
+
+/* =========================================
+   GESTIÓN DEL MAESTRO
+
+   DETECCIÓN DE DIRECCIONES PENDIENTES
+========================================= */
+
+function obtenerPropuestasDirecciones() {
+  const grupos=new Map();
+
+  registros.forEach(r=>{
+    if (
+      !limpio(r.tiers) ||
+      !["EXACTA","MANUAL"].includes(
+        r.estadoVinculacion
+      ) ||
+      r.indiceMaestro==="" ||
+      r.indiceMaestro==null
+    ) {
+      return;
+    }
+
+    const i=Number(r.indiceMaestro);
+    const m=maestro[i];
+
+    if (
+      !m ||
+      limpio(m.direccion) ||
+      !limpio(r.direccion)
+    ) {
+      return;
+    }
+
+    if (!grupos.has(i)) {
+      grupos.set(i,new Map());
+    }
+
+    grupos.get(i).set(
+      clave(r.direccion),
+      limpio(r.direccion)
+    );
+  });
+
+  return [...grupos].map(([i,v])=>({
+    i,
+    opciones:[...v.values()],
+    direccion:""
+  }));
+}
+
+/* =========================================
+   IDENTIFICAR DESTINOS EXISTENTES
+========================================= */
+
+function elegirAccionInicial(r) {
+  /*
+    Si se ha seleccionado manualmente un
+    destino existente sin TIERS, se conserva
+    esa selección.
+  */
+
+  if (
+    r.indiceMaestro!=="" &&
+    r.indiceMaestro!=null &&
+    maestro[Number(r.indiceMaestro)] &&
+    !limpio(maestro[Number(r.indiceMaestro)].tiers)
+  ) {
+    return String(r.indiceMaestro);
+  }
+
+  const candidatos=maestro
+    .map((m,i)=>({m,i}))
+    .filter(({m})=>
+      clave(m.destinatario)===
+        clave(r.destinatario) &&
+
+      similitudPoblacion(
+        r.localidad,
+        m.poblacion
+      )===1
+    );
+
+  if (
+    r.estadoVinculacion==="SIN TIERS" &&
+    candidatos.length===1 &&
+    !limpio(candidatos[0].m.tiers)
+  ) {
+    return String(candidatos[0].i);
+  }
+
+  if (
+    r.estadoVinculacion==="SIN COINCIDENCIA" &&
+    !candidatos.length
+  ) {
+    return "nuevo";
+  }
+
+  return "";
+}
+
+function cambiarAccionPendiente(p,accion) {
+  p.accion=accion;
+
+  const r=p.r;
+
+  const m=/^\d+$/.test(accion)
+    ? maestro[Number(accion)]
+    : null;
+
+  p.datos={
+    destinatario:m
+      ? limpio(m.destinatario)
+      : limpio(r.destinatario),
+
+    direccion:m
+      ? limpio(m.direccion)||limpio(r.direccion)
+      : limpio(r.direccion),
+
+    poblacion:m
+      ? limpio(m.poblacion)
+      : limpio(r.localidad),
+
+    tiers:m
+      ? limpio(m.tiers)
+      : ""
+  };
+}
+
+/* =========================================
+   BOTÓN AÑADIR TIERS
+
+   Oculta la tabla original.
+   Muestra solo los registros sin TIERS.
+   Conserva todos los datos en memoria.
+========================================= */
+
+function abrirGestionTiers() {
+  if (procesando || modoTiers) return;
+
+  pendientesTiers=registros
+    .filter(r=>!limpio(r.tiers))
+    .map(r=>{
+      const p={
+        r,
+        accion:"",
+        datos:{}
+      };
+
+      cambiarAccionPendiente(
+        p,
+        elegirAccionInicial(r)
+      );
+
+      return p;
+    });
+
+  propuestasDirecciones =
+    obtenerPropuestasDirecciones();
+
+  if (
+    !pendientesTiers.length &&
+    !propuestasDirecciones.length
+  ) {
+    mensaje(
+      "No existen TIERS ni direcciones pendientes.",
+      "info"
+    );
+    return;
+  }
+
+  modoTiers=true;
+
+  $("btnAnadirTiers").textContent =
+    "Exportar Nuevo Excel";
+
+  $("btnAnadirTiers").className =
+    "exportar";
+
+  $("resultados").hidden=true;
+  $("leyenda").style.display="none";
+
+  $("gestionTiers").hidden=false;
+
+  mostrarGestionTiers();
+  actualizarBotones();
+}
+
+/* =========================================
+   TABLA DE TIERS PENDIENTES
+========================================= */
+
+function mostrarGestionTiers() {
+  const panel=$("gestionTiers");
+
+  panel.innerHTML=`
+    <h2>Añadir Tiers al maestro</h2>
+
+    <p class="nota">
+      Se han detectado ${pendientesTiers.length}
+      albaranes sin TIERS asignado.
+      Puedes crear un destino nuevo, completar uno
+      existente o seleccionarlo si ya está en el maestro.
+    </p>
+
+    <div class="acciones">
+      <button
+        type="button"
+        id="volverResultados"
+        class="limpiar"
+      >
+        Volver a resultados
+      </button>
+
+      <small>
+        El Excel original no se modificará.
+      </small>
+    </div>
+
+    <div
+      class="errorlocal"
+      id="errorTiers"
+      role="alert"
+    ></div>
+
+    <div
+      class="tabla-contenedor"
+      id="tablaPendientes"
+    ></div>
+
+    <div id="propuestasTiers"></div>
+  `;
+
+  $("volverResultados").onclick =
+    cerrarGestionTiers;
+
+  if (!pendientesTiers.length) {
+    $("tablaPendientes").textContent =
+      "No hay destinatarios pendientes de TIERS.";
+
+  } else {
+    const tabla =
+      document.createElement("table");
+
+    tabla.innerHTML=`
+      <thead>
+        <tr>
+          <th>Albarán / página</th>
+          <th>Estado anterior</th>
+          <th>Acción / destino existente</th>
+          <th>DESTINATARIO</th>
+          <th>DIRECCIÓN</th>
+          <th>POBLACIÓN</th>
+          <th>TIERS</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+
+    pendientesTiers.forEach((p,i)=>{
+      const tr=tabla.tBodies[0].insertRow();
+
+      tr.className="revisar";
+
+      tr.insertCell().textContent =
+        `${p.r.numeroSalida||"—"} / ${p.r.pagina||"—"}`;
+
+      tr.insertCell().textContent =
+        p.r.estadoVinculacion||"SIN TIERS";
+
+      const select =
+        document.createElement("select");
+
+      select.add(
+        new Option(
+          "— Elegir acción —",
+          ""
+        )
+      );
+
+      select.add(
+        new Option(
+          "Añadir destino nuevo",
+          "nuevo"
+        )
+      );
+
+      select.add(
+        new Option(
+          "Omitir por ahora",
+          "omitir"
+        )
+      );
+
+      maestro.forEach((m,j)=>{
+        select.add(
+          new Option(
+            `${m.destinatario} — `+
+            `${m.poblacion} — `+
+            `${m.direccion||"Sin dirección"} `+
+            `(${m.tiers||"SIN TIERS"})`,
+            String(j)
+          )
+        );
+      });
+
+      select.value=p.accion;
+
+      tr.insertCell().append(select);
+
+      const inputs={};
+
+      CAMPOS_MAESTRO.forEach(c=>{
+        const inp =
+          document.createElement("input");
+
+        inp.type="text";
+
+        inp.setAttribute(
+          "aria-label",
+          `${c} pendiente ${i+1}`
+        );
+
+        inp.value=p.datos[c]||"";
+
+        if (c==="tiers") {
+          inp.placeholder="Introducir TIERS";
+          inp.style.textTransform="uppercase";
+        }
+
+        if (c==="direccion") {
+          inp.style.minWidth="240px";
+        }
+
+        if (c==="destinatario") {
+          inp.style.minWidth="210px";
+        }
+
+        inp.oninput=()=>{
+          p.datos[c]=inp.value;
+        };
+
+        tr.insertCell().append(inp);
+
+        inputs[c]=inp;
+      });
+
+      function estadoFila() {
+        const m=/^\d+$/.test(p.accion)
+          ? maestro[Number(p.accion)]
+          : null;
+
+        tr.classList.toggle(
+          "omitir",
+          p.accion==="omitir"
+        );
+
+        CAMPOS_MAESTRO.forEach(c=>{
+          inputs[c].value =
+            p.datos[c]||"";
+
+          inputs[c].disabled =
+            !p.accion ||
+            p.accion==="omitir";
+
+          /*
+            Proteger los campos existentes.
+            Solo se pueden completar los vacíos.
+          */
+
+          inputs[c].readOnly =
+            Boolean(m && limpio(m[c]));
+        });
+      }
+
+      select.onchange=()=>{
+        cambiarAccionPendiente(
+          p,
+          select.value
+        );
+
+        estadoFila();
+      };
+
+      estadoFila();
+    });
+
+    $("tablaPendientes").append(tabla);
+  }
+
+  mostrarPropuestasDirecciones();
+}
+
+/* =========================================
+   DIRECCIONES PENDIENTES DEL MAESTRO
+========================================= */
+
+function mostrarPropuestasDirecciones() {
+  const cont=$("propuestasTiers");
+
+  cont.innerHTML="";
+
+  if (!propuestasDirecciones.length) {
+    return;
+  }
+
+  const h=document.createElement("h2");
+
+  h.textContent =
+    "Direcciones pendientes del maestro";
+
+  cont.append(h);
+
+  const texto=document.createElement("p");
+
+  texto.className="nota";
+
+  texto.textContent=
+    "El sistema ha encontrado direcciones en los albaranes " +
+    "de destinatarios que todavía no tienen calle registrada. " +
+    "Selecciona las direcciones que quieras incorporar al maestro.";
+
+  cont.append(texto);
+
+  /*
+    Aceptación masiva de propuestas únicas.
+    Las direcciones contradictorias deben
+    revisarse individualmente.
+  */
+
+  const acciones =
+    document.createElement("div");
+
+  acciones.className="acciones";
+
+  const btnAceptar =
+    document.createElement("button");
+
+  btnAceptar.type="button";
+
+  btnAceptar.textContent =
+    "Aceptar propuestas únicas";
+
+  const btnQuitar =
+    document.createElement("button");
+
+  btnQuitar.type="button";
+  btnQuitar.className="limpiar";
+
+  btnQuitar.textContent =
+    "Desmarcar todas";
+
+  acciones.append(
+    btnAceptar,
+    btnQuitar
+  );
+
+  cont.append(acciones);
+
+  propuestasDirecciones.forEach(p=>{
+    const m=maestro[p.i];
+
+    const div =
+      document.createElement("div");
+
+    div.className="propuesta";
+
+    const label =
+      document.createElement("strong");
+
+    label.textContent=
+      `${m.destinatario} — ${m.poblacion} (${m.tiers})`;
+
+    div.append(label);
+
+    if (p.opciones.length>1) {
+      const aviso=document.createElement("p");
+
+      aviso.className="nota";
+
+      aviso.textContent =
+        "Se han encontrado varias direcciones. Comprueba cuál es la correcta.";
+
+      div.append(aviso);
+    }
+
+    const s=document.createElement("select");
+
+    s.setAttribute(
+      "aria-label",
+      "Dirección de "+m.destinatario
+    );
+
+    s.add(
+      new Option(
+        "No añadir dirección",
+        ""
+      )
+    );
+
+    p.opciones.forEach(v=>{
+      s.add(new Option(v,v));
+    });
+
+    s.value=p.direccion;
+
+    s.onchange=()=>{
+      p.direccion=s.value;
+    };
+
+    div.append(s);
+    cont.append(div);
+  });
+
+  btnAceptar.onclick=()=>{
+    if (!window.confirm(
+      "Se seleccionarán todas las propuestas que tienen una sola dirección. "+
+      "Comprueba que son correctas antes de exportar. ¿Continuar?"
+    )) return;
+
+    propuestasDirecciones.forEach(p=>{
+      if (p.opciones.length===1) {
+        p.direccion=p.opciones[0];
+      }
+    });
+
+    mostrarPropuestasDirecciones();
+  };
+
+  btnQuitar.onclick=()=>{
+    propuestasDirecciones.forEach(p=>{
+      p.direccion="";
+    });
+
+    mostrarPropuestasDirecciones();
+  };
+}
+
+/* =========================================
+   IDENTIDAD DE DESTINOS
+
+   No se eliminan registros por tener
+   el mismo código TIERS.
+
+   Solo se evita crear destinos idénticos.
+========================================= */
+
+function identidadDestino(r) {
+  return [
+    clave(r.destinatario),
+    clave(r.poblacion),
+    clave(r.direccion)
+  ].join("|");
+}
+
+/* =========================================
+   VALIDAR ACTUALIZACIONES
+
+   Se trabaja sobre una copia del maestro.
+
+   No se sobrescriben direcciones,
+   nombres o TIERS ya existentes.
+========================================= */
+
+function prepararCambiosMaestro(
+  base,
+  lista,
+  direcciones
+) {
+  const copia=base.map(m=>({...m}));
+
+  const asignaciones=[];
+
+  let nuevos=0;
+  let completados=0;
+  let calles=0;
+  let omitidos=0;
+
+  function completar(m,d,etiqueta) {
+    let cambio=false;
+
+    for (const c of CAMPOS_MAESTRO) {
+      if (!limpio(d[c])) continue;
+
+      if (!limpio(m[c])) {
+        m[c]=d[c];
+
+        cambio=true;
+
+        if (c==="direccion") {
+          calles++;
+        }
+
+      } else if (
+        c==="tiers"
+          ? codigoTiers(m[c])!==codigoTiers(d[c])
+          : clave(m[c])!==clave(d[c])
+      ) {
+        throw new Error(
+          etiqueta+
+          ": datos contradictorios en "+
+          c+
+          ". No se ha sobrescrito ningún dato."
+        );
+      }
+    }
+
+    if (cambio) {
+      completados++;
+    }
+  }
+
+  for (const p of lista) {
+    const etiqueta=p.r.numeroSalida ||
+      ("Página "+p.r.pagina);
+
+    if (p.accion==="omitir") {
+      omitidos++;
+      continue;
+    }
+
+    if (!p.accion) {
+      throw new Error(
+        etiqueta+
+        ": selecciona una acción o marca Omitir."
+      );
+    }
+
+    const d=Object.fromEntries(
+      CAMPOS_MAESTRO.map(c=>[
+        c,
+        limpio(p.datos[c])
+      ])
+    );
+
+    d.tiers=codigoTiers(d.tiers);
+
+    let i;
+
+    /* ===================================
+       CREAR DESTINO NUEVO
+    =================================== */
+
+    if (p.accion==="nuevo") {
+      if (
+        CAMPOS_MAESTRO.some(c=>!d[c])
+      ) {
+        throw new Error(
+          etiqueta+
+          ": completa destinatario, dirección, población y TIERS."
+        );
+      }
+
+      const mismos=copia
+        .map((m,j)=>({m,j}))
+        .filter(({m})=>
+          identidadDestino(m)===
+            identidadDestino(d)
+        );
+
+      if (mismos.length) {
+        const iguales=mismos.filter(({m})=>
+          codigoTiers(m.tiers)===d.tiers
+        );
+
+        if (
+          iguales.length!==1 ||
+          mismos.length!==1
+        ) {
+          throw new Error(
+            etiqueta+
+            ": existe un destino idéntico con un TIERS distinto o ambiguo. "+
+            "Selecciona el registro existente."
+          );
+        }
+
+        /*
+          Si otro albarán ha creado el mismo
+          destino durante esta operación,
+          se reutiliza el registro.
+        */
+
+        i=iguales[0].j;
+
+      } else {
+        const sinCalle=copia.some(m=>
+          clave(m.destinatario)===
+            clave(d.destinatario) &&
+
+          clave(m.poblacion)===
+            clave(d.poblacion) &&
+
+          !limpio(m.direccion)
+        );
+
+        if (sinCalle) {
+          throw new Error(
+            etiqueta+
+            ": ya existe este destinatario y población sin dirección. "+
+            "Selecciona el destino existente para completarlo."
+          );
+        }
+
+        i=copia.length;
+
+        copia.push(d);
+
+        nuevos++;
+      }
+
+    /* ===================================
+       COMPLETAR DESTINO EXISTENTE
+    =================================== */
+
+    } else if (
+      /^\d+$/.test(p.accion) &&
+      Number(p.accion)<base.length
+    ) {
+      i=Number(p.accion);
+
+      const m=copia[i];
+
+      if (!d.tiers) {
+        throw new Error(
+          etiqueta+
+          ": introduce el código TIERS."
+        );
+      }
+
+      if (!d.destinatario || !d.poblacion) {
+        throw new Error(
+          etiqueta+
+          ": faltan destinatario o población."
+        );
+      }
+
+      completar(
+        m,
+        d,
+        etiqueta
+      );
+
+    } else {
+      throw new Error(
+        etiqueta+
+        ": selección no válida."
+      );
+    }
+
+    asignaciones.push({
+      r:p.r,
+      i
+    });
+  }
+
+  /* ===================================
+     AÑADIR DIRECCIONES ACEPTADAS
+  =================================== */
+
+  for (const p of direcciones) {
+    const v=limpio(p.direccion);
+
+    if (!v) continue;
+
+    const m=copia[p.i];
+
+    if (
+      !m ||
+      !p.opciones.includes(v)
+    ) {
+      throw new Error(
+        "Propuesta de dirección no válida."
+      );
+    }
+
+    if (!limpio(m.direccion)) {
+      m.direccion=v;
+
+      calles++;
+
+    } else if (
+      clave(m.direccion)!==clave(v)
+    ) {
+      throw new Error(
+        "Hay dos propuestas de dirección distintas para "+
+        m.destinatario+
+        "."
+      );
+    }
+  }
+
+  return {
+    copia,
+    asignaciones,
+    nuevos,
+    completados,
+    calles,
+    omitidos
+  };
+}
+
+/* =========================================
+   EXPORTAR NUEVO EXCEL MAESTRO
+========================================= */
+
+function exportarNuevoMaestro() {
+  if (!modoTiers || procesando) return;
+
+  $("errorTiers").textContent="";
+
+  try {
+    const c=prepararCambiosMaestro(
+      maestro,
+      pendientesTiers,
+      propuestasDirecciones
+    );
+
+    if (
+      !c.nuevos &&
+      !c.completados &&
+      !c.calles &&
+      !c.asignaciones.length
+    ) {
+      throw new Error(
+        "No hay cambios para exportar."
+      );
+    }
+
+    const resumen=
+
+      `Se conservarán ${maestro.length} filas originales.\n\n`+
+
+      `Destinos nuevos: ${c.nuevos}\n`+
+
+      `Filas existentes completadas: ${c.completados}\n`+
+
+      `Direcciones añadidas a filas existentes: ${c.calles}\n`+
+
+      `Albaranes omitidos: ${c.omitidos}\n\n`+
+
+      `Total de registros del nuevo maestro: ${c.copia.length}\n\n`+
+
+      "¿Exportar el nuevo maestro?";
+
+    if (!window.confirm(resumen)) {
+      return;
+    }
+
+    /*
+      Crear el Excel con las cuatro
+      columnas del maestro original.
+    */
+
+    const filas=[
+      [
+        "DESTINATARIO",
+        "DIRECCIÓN",
+        "POBLACIÓN",
+        "TIERS"
+      ],
+
+      ...c.copia.map(m=>
+        CAMPOS_MAESTRO.map(k=>
+          limpio(m[k])
+        )
+      )
+    ];
+
+    const hoja =
+      XLSX.utils.aoa_to_sheet(filas);
+
+    hoja["!cols"]=[
+      {wch:48},
+      {wch:65},
+      {wch:42},
+      {wch:18}
+    ];
+
+    hoja["!autofilter"]={
+      ref:`A1:D${filas.length}`
+    };
+
+    const libro =
+      XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+      libro,
+      hoja,
+      HOJA_MAESTRO
+    );
+
+    XLSX.writeFile(
+      libro,
+      `MAESTRO COMPLETO DESTINATARIOS INLET_${fechaArchivo()}.xlsx`
+    );
+
+    /*
+      Actualizar la copia del maestro
+      que está cargada en la sesión.
+    */
+
+    maestro=c.copia;
+
+    const indices=new Map(
+      c.asignaciones.map(a=>[
+        a.r,
+        a.i
+      ])
+    );
+
+    registros.forEach(r=>{
+      if (indices.has(r)) {
+        asignarMaestro(
+          r,
+          indices.get(r),
+          true
+        );
+
+      } else if (
+        r.indiceMaestro!=="" &&
+        r.indiceMaestro!=null &&
+        maestro[Number(r.indiceMaestro)]
+      ) {
+        asignarMaestro(
+          r,
+          r.indiceMaestro,
+          r.estadoVinculacion==="MANUAL"
+        );
+
+      } else {
+        vincularRegistro(r);
+      }
+    });
+
+    cerrarGestionTiers();
+
+    mensaje(
+      `Nuevo maestro generado con ${maestro.length} registros. `+
+      `Destinos nuevos: ${c.nuevos}. `+
+      `Direcciones añadidas: ${c.calles}. `+
+      "Guarda este archivo para utilizarlo en las próximas cargas.",
+      "info"
+    );
+
+  } catch(e) {
+    $("errorTiers").textContent =
+      e.message;
+  }
+}
+
+/* =========================================
+   VOLVER A LOS RESULTADOS
+========================================= */
+
+function cerrarGestionTiers() {
+  modoTiers=false;
+
+  pendientesTiers=[];
+  propuestasDirecciones=[];
+
+  $("gestionTiers").hidden=true;
+  $("gestionTiers").innerHTML="";
+
+  $("resultados").hidden=false;
+
+  $("btnAnadirTiers").textContent =
+    "Añadir Tiers";
+
+  $("btnAnadirTiers").className =
+    "gestion";
+
+  mostrarTabla();
+  actualizarBotones();
+}
+
+/* =========================================
+   LIMPIAR APLICACIÓN
+========================================= */
+
+function limpiar() {
+  if (procesando || modoTiers) return;
+
+  pdfSeleccionado=null;
+  maestroSeleccionado=null;
+  maestro=[];
+  paginaActual=0;
+
+  $("archivoPdf").value="";
+  $("archivoMaestro").value="";
+
+  $("nombrePdf").textContent =
+    "Ningún PDF seleccionado";
+
+  $("nombreMaestro").textContent =
+    "Ningún maestro seleccionado";
+
+  limpiarResultados();
+  actualizarBotones();
+}
+
+actualizarBotones();
+
+</script>
+</body>
+</html>
