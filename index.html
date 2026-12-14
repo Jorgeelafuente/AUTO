@@ -1,170 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
-
 <head>
+<meta charset="UTF-8">
+<title>Sistema Interno</title>
 
-  <meta charset="utf-8">
+<script src="config.js"></script>
 
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
 
-  <meta name="theme-color" content="#101522">
+body{
+margin:0;
+font-family:"Segoe UI",Arial;
+background:#f2f5f8;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
 
-  <title>GAME 101 | Arcade Life</title>
+/* TARJETA LOGIN */
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="life.css">
+.login-card{
+width:350px;
+background:white;
+border-radius:8px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+overflow:hidden;
+}
+
+.login-header{
+background:#0078c8;
+color:white;
+padding:20px;
+font-size:18px;
+font-weight:600;
+text-align:center;
+}
+<title>Acceso</title>
+
+.login-body{
+padding:30px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0078c8;
+color:white;
+border:none;
+border-radius:4px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#005a9e;
+}
+
+#error{
+color:red;
+font-size:13px;
+margin-top:10px;
+text-align:center;
+}
+
+.footer{
+text-align:center;
+font-size:12px;
+color:#888;
+padding:15px;
+border-top:1px solid #eee;
+}
+
+</style>
+<link rel="stylesheet" href="assets/style.css">
 
 </head>
 
 <body>
 
-  <canvas id="scene"
-    aria-label="Salón recreativo">
-  </canvas>
+<div class="login-card">
 
-  <header>
+<div class="login-header">
+Sistema Operativo Interno
+</div>
 
-    <div class="brand">
-      GAME <i>101</i>
-      <small>ARCADE LIFE / V0.5</small>
-    </div>
+<div class="login-body">
+<div class="login-box">
 
-    <nav>
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+<h2>Acceso al sistema</h2>
 
-      <button id="view">Primera persona</button>
+<button onclick="login()">Iniciar sesión</button>
+<input type="text" id="user" placeholder="Usuario">
+<input type="password" id="pass" placeholder="Contraseña">
 
-      <button id="directoryToggle">Máquinas</button>
+<div id="error"></div>
+<button onclick="login()">Entrar</button>
 
-      <button id="sound">♪ OFF</button>
+</div>
+<p id="error"></p>
 
-      <button id="full">⛶</button>
+<div class="footer">
+Acceso restringido
+</div>
 
-    </nav>
+</div>
 
-  </header>
+<script>
 
-  <aside id="directory" class="panel">
+function login(){
 
-    <small>FREE PLAY / 07 ESTACIONES</small>
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
 
-    <h2>Elige tu máquina</h2>
+if(u===auth.user && p===auth.pass){
 
-    <div id="machines"></div>
+window.location="menu.html";
 
-  </aside>
+}else{
 
-  <div id="cross" hidden>+</div>
+document.getElementById("error").innerText="Credenciales incorrectas";
 
-  <div id="hint" hidden></div>
+}
 
-  <div id="walkControls" hidden>
+}
 
-    <div class="pad" id="walkPad"></div>
-
-    <button id="interact">ENTRAR / E</button>
-
-  </div>
-
-  <!-- INTERFAZ DE LAS MÁQUINAS -->
-
-  <section id="cabUI" class="panel" hidden>
-
-    <div>
-
-      <small id="tag"></small>
-
-      <h2 id="name"></h2>
-
-      <p id="instructions"></p>
-
-    </div>
-
-    <div class="actions">
-
-      <button id="prev">◀</button>
-
-      <button id="next">▶</button>
-
-      <button id="start" class="primary">
-        PRÓXIMAMENTE
-      </button>
-
-      <button id="back">Volver</button>
-
-    </div>
-
-  </section>
-
-  <!-- INFRAESTRUCTURA PARA FUTUROS JUEGOS -->
-
-  <section id="gameUI" hidden>
-
-    <div class="gamebar">
-
-      <b id="gameTitle"></b>
-
-      <button id="gameView">Vista máquina</button>
-
-      <button id="restart">Reiniciar</button>
-
-      <button id="exitGame">Salir ✕</button>
-
-    </div>
-
-    <p id="gameHelp"></p>
-
-    <div id="stage">
-
-      <canvas id="playScreen"
-        width="640"
-        height="360">
-      </canvas>
-
-    </div>
-
-    <div id="pads"></div>
-
-  </section>
-
-  <footer>
-
-    <span id="status">SALÓN ABIERTO</span>
-
-    <span id="quality"></span>
-
-  </footer>
-
-  <div id="error" class="panel" hidden>
-
-    El motor gráfico no está disponible
-    en este navegador.
-
-  </div>
-
-  <!-- MOTOR GRÁFICO -->
-
-  <script src="engine.js" defer></script>
-
-  <!-- REGISTRO GENERAL DE VIDEOJUEGOS -->
-
-  <script src="games.js" defer></script>
-
-  <!--
-    FUTUROS VIDEOJUEGOS ORIGINALES
-
-    Los nuevos archivos de videojuegos
-    se cargarán en esta sección.
-  -->
-
-  <!-- ENTORNO TRIDIMENSIONAL -->
-
-  <script src="scene04.js" defer></script>
-
-  <!-- MOTOR GENERAL DEL SALÓN -->
-
-  <script src="world.js" defer></script>
+</script>
+<script src="assets/script.js"></script>
 
 </body>
-
 </html>
