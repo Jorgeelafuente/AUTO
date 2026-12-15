@@ -1,5 +1,109 @@
-</style>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Acceso al Sistema</title>
+
 <link rel="stylesheet" href="assets/style.css">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f5f8;
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 420px;
+  max-width: 92%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.login-header {
+  background: #0078c8;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.login-body {
+  padding: 35px;
+  text-align: center;
+}
+
+.login-body h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: #005a9e;
+  font-size: 22px;
+}
+
+.login-body input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #ccd5de;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none;
+}
+
+.login-body input:focus {
+  border-color: #0078c8;
+}
+
+.login-body button {
+  width: 100%;
+  padding: 13px;
+  background: #0078c8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-body button:hover {
+  background: #005a9e;
+}
+
+#error {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.footer {
+  background: #f7f9fb;
+  border-top: 1px solid #e1e6eb;
+  text-align: center;
+  padding: 15px;
+  color: #78838e;
+  font-size: 12px;
+}
+
+</style>
 
 </head>
 
@@ -7,54 +111,58 @@
 
 <div class="login-card">
 
-<div class="login-header">
-Sistema Operativo Interno
+  <div class="login-header">
+    Sistema Operativo Interno
+  </div>
+
+  <div class="login-body">
+
+    <h2>Acceso al sistema</h2>
+
+    <input
+      type="text"
+      id="user"
+      placeholder="Usuario"
+      autocomplete="username"
+    >
+
+    <input
+      type="password"
+      id="pass"
+      placeholder="Contraseña"
+      autocomplete="current-password"
+    >
+
+    <button onclick="login()">
+      Iniciar sesión
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+
+  <div class="footer">
+    Acceso restringido
+  </div>
+
 </div>
 
-<div class="login-body">
-<div class="login-box">
-
-<input id="user" placeholder="Usuario">
-<input id="pass" type="password" placeholder="Contraseña">
-<h2>Acceso al sistema</h2>
-
-<button onclick="login()">Iniciar sesión</button>
-<input type="text" id="user" placeholder="Usuario">
-<input type="password" id="pass" placeholder="Contraseña">
-
-<div id="error"></div>
-<button onclick="login()">Entrar</button>
-
-</div>
-<p id="error"></p>
-
-<div class="footer">
-Acceso restringido
-</div>
-
-</div>
+<script src="assets/script.js"></script>
 
 <script>
 
-function login(){
+document.addEventListener("keydown", function(event) {
 
-let u=document.getElementById("user").value;
-let p=document.getElementById("pass").value;
+  if (event.key === "Enter") {
 
-if(u===auth.user && p===auth.pass){
+    event.preventDefault();
+    login();
 
-window.location="menu.html";
+  }
 
-}else{
-
-document.getElementById("error").innerText="Credenciales incorrectas";
-
-}
-
-}
+});
 
 </script>
-<script src="assets/script.js"></script>
 
 </body>
 </html>
